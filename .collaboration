@@ -319,5 +319,16 @@
     "LockDateTime": "2026-12-28T15:46:54.4800246+08:00",
     "ModuleType": 15,
     "IconType": 15
+  },
+  {
+    "ModuleName": "ServerCommand/SubmitRepairApplication",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:47:16.9703093+08:00",
+    "ModuleType": 15,
+    "IconType": 15
   }
 ]
