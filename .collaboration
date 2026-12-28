@@ -228,5 +228,17 @@
     "ModuleName": "AIAssistantRules",
     "ModuleType": 45,
     "IconType": 46
+  },
+  {
+    "ModuleName": "Table/维修申请单",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:45:31.8994418+08:00",
+    "ModuleType": 7,
+    "IconType": 24,
+    "ExclusiveType": 0
   }
 ]
