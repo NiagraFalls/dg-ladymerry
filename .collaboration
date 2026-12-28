@@ -181,8 +181,19 @@
   },
   {
     "ModuleName": "UserService",
+    "State": 1,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:45:48.5795439+08:00",
     "ModuleType": 11,
-    "IconType": 12
+    "IconType": 12,
+    "ToRemoveFiles": [
+      "UserServiceDB.sqlite3",
+      "CloudStorageProvider\\data.json",
+      "SecurityProviderV2\\data.json"
+    ]
   },
   {
     "ModuleName": "CustomLibrary",
