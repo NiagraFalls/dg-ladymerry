@@ -236,7 +236,7 @@
       "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
       "Email": "1156608667@qq.com"
     },
-    "LockDateTime": "2026-12-28T15:45:37.940262+08:00",
+    "LockDateTime": "2026-12-28T15:45:42.4921776+08:00",
     "ModuleType": 7,
     "IconType": 24,
     "ExclusiveType": 0
@@ -259,7 +259,19 @@
       "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
       "Email": "1156608667@qq.com"
     },
-    "LockDateTime": "2026-12-28T15:45:37.94014+08:00",
+    "LockDateTime": "2026-12-28T15:45:42.4925149+08:00",
+    "ModuleType": 7,
+    "IconType": 24,
+    "ExclusiveType": 0
+  },
+  {
+    "ModuleName": "Table/维修流转日志",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:45:42.492163+08:00",
     "ModuleType": 7,
     "IconType": 24,
     "ExclusiveType": 0
