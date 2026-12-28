@@ -206,17 +206,8 @@
   },
   {
     "ModuleName": "PublishConfiguration",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
-      "Email": "1156608667@qq.com"
-    },
-    "LockDateTime": "2026-12-28T17:03:32.3014813+08:00",
     "ModuleType": 39,
-    "IconType": 42,
-    "ToRemoveFiles": [
-      "PublishSettingsConfig.json"
-    ]
+    "IconType": 42
   },
   {
     "ModuleName": "Plugin",
@@ -519,32 +510,12 @@
   },
   {
     "ModuleName": "PCPage/演示账号登录",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
-      "Email": "1156608667@qq.com"
-    },
-    "LockDateTime": "2026-12-28T17:07:21.2918923+08:00",
     "ModuleType": 1,
-    "IconType": 1,
-    "ToRemoveFiles": [
-      "Pages\\维修管理\\演示账号登录.json",
-      "Pages\\维修管理\\演示账号登录.rd"
-    ]
+    "IconType": 1
   },
   {
     "ModuleName": "PCPage/维修申请单_流程演示说明",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
-      "Email": "1156608667@qq.com"
-    },
-    "LockDateTime": "2026-12-28T17:07:25.3101073+08:00",
     "ModuleType": 1,
-    "IconType": 1,
-    "ToRemoveFiles": [
-      "Pages\\维修管理\\维修申请单_流程演示说明.json",
-      "Pages\\维修管理\\维修申请单_流程演示说明.rd"
-    ]
+    "IconType": 1
   }
 ]

@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "Name": "hzg cloud",
+    "ApplicationUrl": "https://joexu.app.hzgcloud.cn/ladymerrydemo",
+    "PublishSettings": {
+      "IsCloudServer": true,
+      "ServerName": "joexu.app.hzgcloud.cn",
+      "UserName": "Administrator",
+      "AppName": "ladymerrydemo",
+      "AppStartPage": "",
+      "TakeServeronline": true
+    }
+  }
+]
