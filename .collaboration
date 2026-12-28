@@ -451,5 +451,16 @@
     "LockDateTime": "2026-12-28T15:48:55.204452+08:00",
     "ModuleType": 1,
     "IconType": 1
+  },
+  {
+    "ModuleName": "MobilePage/维修申请单_移动端",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:49:21.9115396+08:00",
+    "ModuleType": 2,
+    "IconType": 2
   }
 ]
