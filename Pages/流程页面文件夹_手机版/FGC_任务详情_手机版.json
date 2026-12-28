@@ -1,0 +1,785 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "1": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 40.0
+        }
+      },
+      "2": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "3": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "4": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "5": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "6": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "7": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "8": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "9": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "10": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "11": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "12": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "13": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "14": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "15": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "16": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "17": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "18": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "19": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "20": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "21": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "22": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "23": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "24": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "25": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "26": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "27": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      }
+    },
+    "Count": 28
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "1": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "2": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "3": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "4": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "5": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "6": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "7": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "8": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "9": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "10": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "11": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "12": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "13": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "14": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "15": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "16": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "17": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "18": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      }
+    },
+    "Count": 19
+  },
+  "Values": {
+    "1,1": "     "
+  },
+  "AttachInfos": {
+    "1,1": {
+      "CellType": {
+        "$type": "Forguncy.ProcessPanelCellType, ServerDesignerCommon",
+        "PostCommands": [
+          {
+            "$type": "Forguncy.Model.IgnorePageDirtyCommand, ServerDesignerCommon",
+            "BreakpointIdentity": "b85db03f-d9d1-45c5-b7fe-94c693c0173d"
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=FGC_任务详情_手机版!Action.Name"
+                      }
+                    ]
+                  },
+                  "value": "标记为已读"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+                    "PageName": "FGC_我的待阅_手机版",
+                    "LoadBindingDataOption": 2,
+                    "BreakpointIdentity": "d8784e99-a20e-47a1-a1f8-eda3db868076"
+                  }
+                ],
+                "ID": "7755e864-7b26-4a82-bd43-1a07faf6fbb8"
+              },
+              {
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+                    "PageName": "FGC_我的待办_手机版",
+                    "LoadBindingDataOption": 2,
+                    "BreakpointIdentity": "a9c9f177-57df-486a-9963-41749d0408cf"
+                  }
+                ],
+                "ID": "8149a0b9-bb1c-4b3e-a609-2d6a3effab95"
+              }
+            ],
+            "BreakpointIdentity": "628134bb-3ec5-4dff-ba71-9981c25d8a26"
+          }
+        ],
+        "TemplateKey": "流程样式2",
+        "ActionButtonStyleTemplateInfos": [
+          {
+            "ActionTitle": "回退"
+          },
+          {
+            "ActionTitle": "结束"
+          },
+          {
+            "ActionTitle": "提交",
+            "TemplateKey": "流程样式"
+          }
+        ]
+      }
+    },
+    "1,17": {
+      "CellType": {
+        "$type": "Forguncy.ImageCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.ShowPopupCommand, ServerDesignerCommon",
+            "PopupDisplayMode": 3,
+            "DrawerDirection": 3,
+            "PageName": "FGC_审批记录_手机版",
+            "BreakpointIdentity": "c37f02ec-3bfe-47ae-a99b-8cfd65461dc3"
+          }
+        ],
+        "TemplateKey": "样式1",
+        "ImagePath": "Application/157_historyvis_1.svg",
+        "BuiltIn": true,
+        "Color": "Text 1 25"
+      }
+    },
+    "3,1": {
+      "CellType": {
+        "$type": "Forguncy.ContentContainerCellType, ServerDesignerCommon",
+        "OverflowMode": 1
+      },
+      "TemplateCellSource": "最终的关联页面"
+    }
+  },
+  "StyleDatas": {
+    "Styles": [
+      {
+        "BorderBottom": null,
+        "BorderTop": null,
+        "BorderLeft": null,
+        "BorderRight": null
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 14.666666666666666,
+        "Formatter": 1,
+        "HorizontalAlignment": 2
+      },
+      {
+        "Background": 3,
+        "FontFamily": 0,
+        "BorderBottom": null,
+        "BorderTop": null,
+        "BorderLeft": null,
+        "BorderRight": null
+      },
+      {
+        "FontFamily": 0,
+        "BorderBottom": null,
+        "BorderTop": null,
+        "BorderLeft": null,
+        "BorderRight": null
+      },
+      {
+        "FontFamily": 0
+      },
+      {
+        "Background": 3,
+        "BorderBottom": null,
+        "BorderTop": null,
+        "BorderLeft": null,
+        "BorderRight": null
+      }
+    ],
+    "Types": {
+      "Strs": [
+        "Body",
+        "[AUTO]General",
+        "Left",
+        "Background 1 0"
+      ]
+    },
+    "CellStyles": {
+      "0,18": 0,
+      "1,1": 1,
+      "1,17": 2,
+      "1,18": 2,
+      "2,1": 3,
+      "2,2": 3,
+      "2,3": 3,
+      "2,4": 3,
+      "2,5": 3,
+      "2,6": 3,
+      "2,7": 3,
+      "2,8": 3,
+      "2,9": 3,
+      "2,10": 3,
+      "2,11": 3,
+      "2,12": 3,
+      "2,13": 4,
+      "2,18": 0,
+      "3,1": 4,
+      "3,18": 0,
+      "4,18": 0,
+      "5,18": 0,
+      "6,18": 0,
+      "7,18": 0,
+      "8,18": 0,
+      "9,18": 0,
+      "10,18": 0,
+      "11,18": 0,
+      "12,18": 0,
+      "13,18": 0,
+      "14,18": 0,
+      "15,18": 0,
+      "16,18": 0,
+      "17,18": 0,
+      "18,18": 0,
+      "19,18": 0,
+      "20,18": 0,
+      "21,18": 0,
+      "22,18": 0,
+      "23,18": 0,
+      "24,18": 0,
+      "25,18": 3,
+      "26,18": 3,
+      "27,0": 0,
+      "27,1": 0,
+      "27,2": 0,
+      "27,3": 0,
+      "27,4": 0,
+      "27,5": 0,
+      "27,9": 0,
+      "27,10": 0,
+      "27,12": 0,
+      "27,13": 0,
+      "27,14": 0,
+      "27,15": 0,
+      "27,16": 0,
+      "27,17": 0,
+      "27,18": 3
+    },
+    "RowStyles": {
+      "0": 5,
+      "1": 5,
+      "2": 5
+    },
+    "SheetStyle": {
+      "FontFamily": 0,
+      "FontSize": -999.0,
+      "BorderBottom": null,
+      "BorderTop": null,
+      "BorderLeft": null,
+      "BorderRight": null
+    }
+  },
+  "Spans": [
+    "1,1,1,16",
+    "3,1,24,17"
+  ],
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "MasterPageName": "FGC_流程中心_手机版",
+    "Title": "任务详情",
+    "AuthorizeInfo": {
+      "VisitMode": 2
+    },
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [
+      {
+        "Name": "运行任务视图的关联页面",
+        "PropertyValueType": 2,
+        "BindingInfo": {
+          "TableName": "ACT_RU_TASK_View",
+          "ColumnName": "FORM_KEY_",
+          "GUID": "23575675-bcae-49bc-9f00-f532bfff0547"
+        }
+      },
+      {
+        "Name": "全部任务视图的关联页面",
+        "PropertyValueType": 2,
+        "BindingInfo": {
+          "TableName": "ACT_HI_TASKINST_View",
+          "ColumnName": "FORM_KEY_",
+          "GUID": "9b38edd4-7997-46be-a1e3-5c9d2fb86bb0"
+        }
+      },
+      {
+        "Name": "最终的关联页面",
+        "PropertyValueType": 1,
+        "Formula": {
+          "SerializeProperty": "=IF(ISBLANK(FGC_任务详情_手机版!运行任务视图的关联页面),FGC_任务详情_手机版!全部任务视图的关联页面,FGC_任务详情_手机版!运行任务视图的关联页面)"
+        }
+      }
+    ],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": [],
+    "IsMobilePage": true
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  }
+}//4g/JXpO7rh5YGvEzO0qh1E3Bcn4OB2pik0ThWPeIUBqPxNyGGrExBib0ziSzNQVsOiwlNT4+kl7/jPh8EMqWN6BHPWE5Yue2yxJSCqvsfQRgipAmPYewRq2p+mlhKeZjLVEUNvgOA0vbDBvpFQxJE+9ENs20gwqPHJ1xLREwffUiSQATJYJUcIksqR5TdcVrQqG/tys6FmYCM+hnV3MDs/JPO6YHtbwMrSEqWJbyxLGfOx1Y7M7fPss7V5+j85Wq0JGFoIGlUQeGD0ij20nN1MPLw3+a+SwRLH5BMELSZzr8mpdEtzw83yw1UJ922sknQeBU3d3uR8gHktsh/IhRvBSZz766ZXLvXQNuuBpDfH4l3uNDyvS3jBuRkpiGr762mcPjPLWMdoB/wAztxJEgmnSD5qUhi4QQrj/8MneUQ6Kz2pMjDQvBKLICnYUimNlF5+/75c/lujptZK24FqHNfO60q/hUMb/yW2pwYwDfNN2uhMr07b2uIuyfoc+mxq6PFndQOVqRCI2+EsY1BEp71j5g9FmmG5PFV63y+fqprNnXf/gZ47KTXHkGmVIazIPgVxnY/aP5USWn4EayDNkHUuNc9C15/kZCvvs9j1zo7Xf2zaHIndhh0yw6h44+2qhlieJDEkKfLKMmoftTSz2bJpVLOlh/He6HdSYdsGWaHVAMTcMQ8ZW5cpIQccCVya3sKE7ky16PW9obL7htRAOEARpPNKcyxcu7VFf5M5qffL2rG+EuZylXJNdjmldK1EUayzauWSJP1YF5i38eQK9fpQfSDmpsZ13TmPA1ssE54Lpdf5FzG0nzpS0/RhTRrD81+4rtUvWiXeTGb7Mdy0l2+t79GFMK8UpKU/BzAP70Kl1l3TYIMUP7WCHziF/ojKFg/Mm+rFLPgMgDR1EnAzxQcIHZyhpduIUqvAFzn3PSu1KbhkSjkvz90nnhlh/iVrEkceKDfHge5KvMon4SOz70prgH/h4GxDY0NlASGee820deeuF8XpnfL00nvtVpV/i7l9gXUegeGVaNkXn7qlUKahxgoG/CKWpv+X/Qm96xEuA8bQaU9XE3OiHNwPjC7nWwZVwiXUMIydxhGVkSHLdi4Djd+JDm5s03OuoLPju7zVkj7MFdhzfjcR3qT6nCsX1muWC6XhhbmIsEv0x+KByKsNKyskhRaFfuXQYGgjly7MV7Oqd1gSTfZDtWR6WW35vWgA+kkcywOv64OEBmJgc/aWENYU3mVNyAuBgHiacysk+wh8P9UOsAZbVAlG8cRWJdEE1omvvvq2mAzFhKj0ySCRXf0W5GKuEn+znkjQ5r/tGZ9uZO4rgbGPpr+lIz3qyUqcD5y14y0dbixsfWEyHGoJ+p4p1sdkOugUMiYPWcQIlnwVgz3Cf3DDj8zPg088Vxt2jLXSP3VAPi6n0DfD3OnqKky0FMMNNvXKh/npvUpHgv1FoFIJGARkDvJLPZr2elJHy9UjRaOY07HvZYUM2AcLcDjh8FeBrWwvOOWDGnhXrVwyBPwP5x6za8Lx2t020p1Styfu1Me7a8gS9DKiGXv8pfPWHfqcw+/LngqTFPhpGjlQTXPVh8B99dBSwgbAcyIxzITr16K1/wT0Uk/20FnC3gO8pNYQ1qrvpwuO7YG4zWjYcw1wTvDTp+m2bNXV7lbxcJORspVx6QfEXRy8Ff3kwp6BqXUlNtVfBKDe4v9oXiAXvjJKVfv+30bUYSYMsXZXmRnVddGU6itg3ReBLVW0IMiRCD8veR7NidbWyTMowxrYpYGYSwsbuGDCFcn91KfuHSPa8Apw3LFa7yJNdCmKxA2VgUJpUZSih2an2GafwCHCI6xbu4i7qJYhbYJKlz/IVsB02oGztReEI6TOYbprHDYnrnvzoLh1siWcuWXrNfHkD48ugN51TXtZN0f9k3sXKxQ0UJiFibDLADl689iw==|1944

@@ -1,0 +1,573 @@
+{
+  "$type": "Forguncy.SaveLoad.ServerCommandSaveData, ServerDesignerCommon",
+  "Name": "CompleteSelfProcurement",
+  "Description": "维修部门完成自行维修配件耗材请购",
+  "Enabled": true,
+  "Triggers": {
+    "$type": "System.Collections.Generic.List`1[[Forguncy.SaveLoad.TriggerSaveDataBase, ServerDesignerCommon]], System.Private.CoreLib",
+    "$values": [
+      {
+        "$type": "Forguncy.SaveLoad.PostRequestTriggerSaveData, ServerDesignerCommon",
+        "Permission": {
+          "$type": "Forguncy.SaveLoad.ServerCommandPermissionSaveData, ServerDesignerCommon",
+          "PermissionData": {
+            "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionData, Forguncy.RbacPermission.Core",
+            "permissionResource": {
+              "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionResource, Forguncy.RbacPermission.Core"
+            },
+            "permissionBindings": {
+              "$type": "System.Collections.Generic.List`1[[Forguncy.RbacPermission.Core.Impl.ServerCommand.IServerCommandPermissionBinding, Forguncy.RbacPermission.Core]], System.Private.CoreLib",
+              "$values": [
+                {
+                  "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionBinding, Forguncy.RbacPermission.Core",
+                  "roleNames": {
+                    "$type": "System.Collections.Generic.List`1[[System.String, System.Private.CoreLib]], System.Private.CoreLib",
+                    "$values": [
+                      "LM_RepairMaintenance"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "Parameters": {
+          "$type": "System.Collections.Generic.List`1[[Forguncy.SaveLoad.PostRequestParameterSaveData, ServerDesignerCommon]], System.Private.CoreLib",
+          "$values": [
+            {
+              "$type": "Forguncy.SaveLoad.PostRequestParameterSaveData, ServerDesignerCommon",
+              "Name": "id",
+              "Remark": "",
+              "DataValidationInfo": {
+                "$type": "Forguncy.SaveLoad.DataValidationInfoSaveData, ServerDesignerCommon",
+                "IgnoreBlank": false
+              }
+            },
+            {
+              "$type": "Forguncy.SaveLoad.PostRequestParameterSaveData, ServerDesignerCommon",
+              "Name": "resultText",
+              "Remark": "",
+              "DataValidationInfo": {
+                "$type": "Forguncy.SaveLoad.DataValidationInfoSaveData, ServerDesignerCommon",
+                "IgnoreBlank": false
+              }
+            },
+            {
+              "$type": "Forguncy.SaveLoad.PostRequestParameterSaveData, ServerDesignerCommon",
+              "Name": "comment",
+              "Remark": "",
+              "DataValidationInfo": {
+                "$type": "Forguncy.SaveLoad.DataValidationInfoSaveData, ServerDesignerCommon"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "Commands": {
+    "$type": "System.Collections.Generic.List`1[[GrapeCity.Forguncy.Commands.Command, Forguncy.Commands]], System.Private.CoreLib",
+    "$values": [
+      {
+        "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+        "ParameterName": "target",
+        "TableValue": {
+          "$type": "Forguncy.Model.Commands.ParameterTableValue, ServerDesignerCommon",
+          "TableName": "维修申请单",
+          "TableValueType": 1,
+          "BindingInfos": {
+            "$type": "System.Collections.Generic.List`1[[Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon]], System.Private.CoreLib",
+            "$values": [
+              {
+                "$type": "Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon",
+                "GUID": "a1292d6d-aff2-4817-992f-79a7922742dd",
+                "BindingInfo": {
+                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                  "TableName": "维修申请单",
+                  "ColumnName": "ID",
+                  "GUID": "2c18b040-149e-437c-b876-4f520c57e7e3"
+                },
+                "ColumnName": "ID"
+              },
+              {
+                "$type": "Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon",
+                "GUID": "9159981f-5c35-4ddb-9b67-ca2b8af6083f",
+                "BindingInfo": {
+                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                  "TableName": "维修申请单",
+                  "ColumnName": "申请编号",
+                  "GUID": "333f8af9-f6f9-4426-83ba-3f3f0f87bad1"
+                },
+                "ColumnName": "申请编号"
+              },
+              {
+                "$type": "Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon",
+                "GUID": "7a05cc42-8637-4167-85c6-a94c751df5d1",
+                "BindingInfo": {
+                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                  "TableName": "维修申请单",
+                  "ColumnName": "状态",
+                  "GUID": "03fc87a5-f012-4630-9c3b-a044d4cd95b4"
+                },
+                "ColumnName": "状态"
+              },
+              {
+                "$type": "Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon",
+                "GUID": "b62d5939-88c5-4ae4-a45d-8ec9bf19f768",
+                "BindingInfo": {
+                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                  "TableName": "维修申请单",
+                  "ColumnName": "流程实例ID",
+                  "GUID": "b19e2910-5fb8-41d4-b072-e2cc91567bc8"
+                },
+                "ColumnName": "流程实例ID"
+              }
+            ]
+          },
+          "SqlCondition": {
+            "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+            "ColumnBindingInfo": {
+              "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+              "TableName": "维修申请单",
+              "ColumnName": "ID",
+              "GUID": "55cc620a-912c-44c0-b9e7-96f681e14d9f"
+            },
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=id"
+            }
+          }
+        },
+        "ID": "e4fbe697a8214e35a089180d6dda37b0",
+        "BreakpointIdentity": "9e1de6f5-5ea4-4915-900e-853043c84ade"
+      },
+      {
+        "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+        "ConditionAndCommandPairList": {
+          "$type": "System.Collections.Generic.List`1[[Forguncy.Model.ConditionAndCommandPair, ServerDesignerCommon]], System.Private.CoreLib",
+          "$values": [
+            {
+              "$type": "Forguncy.Model.ConditionAndCommandPair, ServerDesignerCommon",
+              "Condition": {
+                "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                "SubConditions": {
+                  "$type": "System.Collections.Generic.List`1[[ForguncyDataAccess.ISqlCondition, ForguncyDataAccess]], System.Private.CoreLib",
+                  "$values": [
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                        "ParamObject": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=target.状态"
+                        }
+                      },
+                      "value": "待维修部门请购"
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                        "ParamObject": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=target.流程实例ID"
+                        }
+                      },
+                      "value": "",
+                      "compareType": 1
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                        "ParamObject": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=target.流程实例ID"
+                        }
+                      },
+                      "compareType": 1
+                    }
+                  ]
+                }
+              },
+              "CommandList": {
+                "$type": "System.Collections.Generic.List`1[[GrapeCity.Forguncy.Commands.Command, Forguncy.Commands]], System.Private.CoreLib",
+                "$values": [
+                  {
+                    "$type": "Forguncy.Model.ServerTransactionCommand, ServerDesignerCommon",
+                    "IsolationLevel": 4096,
+                    "CommandList": {
+                      "$type": "System.Collections.Generic.List`1[[GrapeCity.Forguncy.Commands.Command, Forguncy.Commands]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+                          "TableName": "维修申请单",
+                          "RowsToUpdate": 1,
+                          "RowsToUpdateCondition": {
+                            "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                            "SubConditions": {
+                              "$type": "System.Collections.Generic.List`1[[ForguncyDataAccess.ISqlCondition, ForguncyDataAccess]], System.Private.CoreLib",
+                              "$values": [
+                                {
+                                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                                  "ColumnBindingInfo": {
+                                    "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                    "TableName": "维修申请单",
+                                    "ColumnName": "ID",
+                                    "GUID": "1f8f71ed-61a9-4ab2-9ca0-62df68759b81"
+                                  },
+                                  "Value": {
+                                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                    "SerializeProperty": "=id"
+                                  }
+                                },
+                                {
+                                  "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+                                  "ColumnBindingInfo": {
+                                    "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                    "TableName": "维修申请单",
+                                    "ColumnName": "状态",
+                                    "GUID": "a2a559ce-258e-4928-b547-e0ac7dbd3821"
+                                  },
+                                  "Value": "待维修部门请购"
+                                }
+                              ]
+                            }
+                          },
+                          "UpdateBindingValues": {
+                            "$type": "System.Collections.Generic.List`1[[Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon]], System.Private.CoreLib",
+                            "$values": [
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "状态",
+                                  "GUID": "6894f526-5017-4d54-9c6e-ca4ae53fa2ad"
+                                },
+                                "Value": "待申请部门验收"
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "当前担当角色",
+                                  "GUID": "1b906980-b830-4f16-89cc-bcd25be8ca62"
+                                },
+                                "Value": "LM_RepairDeptReviewer"
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "最近动作",
+                                  "GUID": "53b8a9ac-19ba-4375-95d0-1355d20ffbfd"
+                                },
+                                "Value": "完成维修部门请购"
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "最近动作时间",
+                                  "GUID": "d3baa734-3474-4a8e-8db5-98907cee3b1d"
+                                },
+                                "Value": {
+                                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                  "SerializeProperty": "=NOW()"
+                                }
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "请购办理人",
+                                  "GUID": "02d20665-2eed-436d-93b1-be4686569ecc"
+                                },
+                                "Value": "周工"
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "请购办理结果",
+                                  "GUID": "0b743917-d0a2-480e-85ca-90f22b8a8655"
+                                },
+                                "Value": {
+                                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                  "SerializeProperty": "=resultText"
+                                }
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "请购办理时间",
+                                  "GUID": "c4ed885d-d99a-4e35-a03b-1d984635ffa8"
+                                },
+                                "Value": {
+                                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                  "SerializeProperty": "=NOW()"
+                                }
+                              },
+                              {
+                                "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                                "BindingInfo": {
+                                  "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                  "TableName": "维修申请单",
+                                  "ColumnName": "请购说明",
+                                  "GUID": "004e6ac1-1588-43b4-83fd-e139fe4b4538"
+                                },
+                                "Value": {
+                                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                  "SerializeProperty": "=comment"
+                                }
+                              }
+                            ]
+                          },
+                          "BreakpointIdentity": "3062bc97-0af0-4b1d-98a9-43391f9917bd"
+                        }
+                      ]
+                    },
+                    "BreakpointIdentity": "d225419e-2193-4139-b9a2-d9c402926571"
+                  },
+                  {
+                    "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                    "ParameterName": "nativeTask",
+                    "TableValue": {
+                      "$type": "Forguncy.Model.Commands.ParameterTableValue, ServerDesignerCommon",
+                      "TableName": "ACT_RU_TASK_View",
+                      "TableValueType": 1,
+                      "BindingInfos": {
+                        "$type": "System.Collections.Generic.List`1[[Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon]], System.Private.CoreLib",
+                        "$values": [
+                          {
+                            "$type": "Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon",
+                            "GUID": "167bd77c-b1a1-4602-a239-445312b8ad2b",
+                            "BindingInfo": {
+                              "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                              "TableName": "ACT_RU_TASK_View",
+                              "ColumnName": "ID_",
+                              "GUID": "46a06b99-0cbe-4253-a955-c502c1ca2b4c"
+                            },
+                            "ColumnName": "ID_"
+                          },
+                          {
+                            "$type": "Forguncy.Model.Commands.ParameterTableValueColumn, ServerDesignerCommon",
+                            "GUID": "f6501716-2289-4cea-8682-34dd494c0ca6",
+                            "BindingInfo": {
+                              "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                              "TableName": "ACT_RU_TASK_View",
+                              "ColumnName": "NAME_",
+                              "GUID": "313d7839-77df-4b9c-8f22-9a05a00f2a92"
+                            },
+                            "ColumnName": "NAME_"
+                          }
+                        ]
+                      },
+                      "SqlCondition": {
+                        "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                        "SubConditions": {
+                          "$type": "System.Collections.Generic.List`1[[ForguncyDataAccess.ISqlCondition, ForguncyDataAccess]], System.Private.CoreLib",
+                          "$values": [
+                            {
+                              "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+                              "ColumnBindingInfo": {
+                                "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                "TableName": "ACT_RU_TASK_View",
+                                "ColumnName": "PROC_INST_ID_",
+                                "GUID": "c644ae5d-9aed-4c35-8d95-6a4648da04bc"
+                              },
+                              "Value": {
+                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                "SerializeProperty": "=target.流程实例ID"
+                              }
+                            },
+                            {
+                              "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+                              "ColumnBindingInfo": {
+                                "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                                "TableName": "ACT_RU_TASK_View",
+                                "ColumnName": "NAME_",
+                                "GUID": "4f0160dd-2aca-4fe9-a6b8-4b8f3b6b5143"
+                              },
+                              "Value": "维修部门请购"
+                            }
+                          ]
+                        }
+                      },
+                      "TopCount": 1
+                    },
+                    "ID": "bf52ef9e636b462e81a2ba42ebb5c783",
+                    "BreakpointIdentity": "efb7aab1-783f-4e93-82e5-80f09b207fa9"
+                  },
+                  {
+                    "$type": "Forguncy.Model.ProcessTaskCommand, ServerDesignerCommon",
+                    "TaskId": {
+                      "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                      "SerializeProperty": "=nativeTask.ID_"
+                    },
+                    "Comments": "=comment",
+                    "BreakpointIdentity": "930fd3cf-bca4-4b5f-a1e1-a6c9a15185aa"
+                  },
+                  {
+                    "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+                    "TableName": "维修流转日志",
+                    "UpdateType": "add",
+                    "UpdateBindingValues": {
+                      "$type": "System.Collections.Generic.List`1[[Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "维修申请ID",
+                            "GUID": "475c3b8e-7e90-431a-a424-0d1f986a86e5"
+                          },
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=id"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "申请编号",
+                            "GUID": "948f3335-f5b4-488c-860f-44cd4d00d276"
+                          },
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=target.申请编号"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "节点名称",
+                            "GUID": "428a6b94-a7e1-4b9c-808a-7fea8a63ba9c"
+                          },
+                          "Value": "维修部门请购"
+                        },
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "动作",
+                            "GUID": "e7e89bf4-a436-4859-86bb-c5236eb717ce"
+                          },
+                          "Value": "完成维修部门请购"
+                        },
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "操作人",
+                            "GUID": "efdc6e3f-bbd1-497e-a63c-cfc1b47ba260"
+                          },
+                          "Value": "%CurrentUser%"
+                        },
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "意见",
+                            "GUID": "71074a72-cb74-4289-a11e-3519ce3f12e0"
+                          },
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=comment"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.UpdateBindingValueItem, ServerDesignerCommon",
+                          "BindingInfo": {
+                            "$type": "ForguncyDataAccess.BindingInfo, ForguncyDataAccess",
+                            "TableName": "维修流转日志",
+                            "ColumnName": "操作时间",
+                            "GUID": "688bd5f4-8ca2-4e53-8f1e-8b7869ca49b9"
+                          },
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=NOW()"
+                          }
+                        }
+                      ]
+                    },
+                    "BreakpointIdentity": "9cf32710-6c9a-4390-8253-e15c15d5f6ad"
+                  },
+                  {
+                    "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                    "ParameterName": "nextStatus",
+                    "ParameterValue": "待申请部门验收",
+                    "ID": "81a8b9f097344e0ca1e08b6ce5a7ee2a",
+                    "BreakpointIdentity": "2505e12f-ca40-47a5-8692-b840ac372bba"
+                  }
+                ]
+              },
+              "ID": "873e0e81-849f-4141-9762-b0cdd30b1ef5"
+            },
+            {
+              "$type": "Forguncy.Model.ConditionAndCommandPair, ServerDesignerCommon",
+              "CommandList": {
+                "$type": "System.Collections.Generic.List`1[[GrapeCity.Forguncy.Commands.Command, Forguncy.Commands]], System.Private.CoreLib",
+                "$values": [
+                  {
+                    "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                    "ErrorCode": 409,
+                    "Message": "当前单据状态、流程实例或任务不允许执行该操作，请刷新待办",
+                    "BreakpointIdentity": "c7804dd0-8b26-45a1-bc4d-262b0891dce0"
+                  }
+                ]
+              },
+              "ID": "db90510b-9079-428f-aab7-9362bb671561"
+            }
+          ]
+        },
+        "BreakpointIdentity": "2617c37a-018c-4cc5-8a10-9080768a897e"
+      },
+      {
+        "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+        "ErrorCode": 0,
+        "Message": "完成维修部门请购成功",
+        "CustomReturns": {
+          "$type": "System.Collections.Generic.List`1[[Forguncy.Model.CustomReturns, ServerDesignerCommon]], System.Private.CoreLib",
+          "$values": [
+            {
+              "$type": "Forguncy.Model.CustomReturns, ServerDesignerCommon",
+              "ReturnPropertyName": "status",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=nextStatus"
+              }
+            }
+          ]
+        },
+        "BreakpointIdentity": "a9d54332-419a-47eb-9d3f-5516d87b0bf7"
+      }
+    ]
+  },
+  "ReturnProperties": {
+    "$type": "System.Collections.Generic.List`1[[Forguncy.SaveLoad.ReturnPropertySaveData, ServerDesignerCommon]], System.Private.CoreLib",
+    "$values": [
+      {
+        "$type": "Forguncy.SaveLoad.ReturnPropertySaveData, ServerDesignerCommon",
+        "Name": "status",
+        "Remark": ""
+      }
+    ]
+  }
+}

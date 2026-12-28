@@ -1,0 +1,102 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 800.0,
+          "Mode": 2,
+          "MinLength": {
+            "Value": 800.0,
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 1,
+    "DefaultSize": 800.0
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 1200.0,
+          "Mode": 2,
+          "MinLength": {
+            "Value": 1200.0,
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 1,
+    "DefaultSize": 1200.0
+  },
+  "AttachInfos": {
+    "0,0": {
+      "CellType": {
+        "$type": "ReactCellType.ReactCellTypeCellType, ReactCellType",
+        "Code": "\nconst {Card,Button,Input,Tag,Space,Typography,message,Alert,Divider}=antd; const {Title,Text}=Typography;\nconst ACCOUNTS=[\n {user:'repair_applicant',pass:'Demo@2026',name:'陈晓雯',role:'申请人',color:'blue',desc:'新增、修改、删除维修申请；提交及退回后重提'},\n {user:'repair_dept',pass:'Demo@2026',name:'李主管',role:'申请部门审核 / 验收',color:'purple',desc:'审核申请，完成后验收'},\n {user:'repair_maint',pass:'Demo@2026',name:'周工',role:'维修部门',color:'cyan',desc:'维修确认、判定和自行维修请购'},\n {user:'repair_buyer',pass:'Demo@2026',name:'黄采购',role:'采购部门',color:'orange',desc:'委外维修采购办理'},\n {user:'repair_finance',pass:'Demo@2026',name:'梁财务',role:'财务审核',color:'gold',desc:'付款审核并完成流程'}\n];\nfunction App(){const user=props.Forguncy.getCurrentUser(); const [u,setU]=React.useState(''); const [p,setP]=React.useState(''); const [loading,setLoading]=React.useState(''); const [error,setError]=React.useState('');\n async function login(a){setError('');setU(a.user);setP(a.pass);setLoading(a.user);await new Promise(r=>setTimeout(r,250));try{const r=await props.ServerCommands.DemoQuickLogin({userName:a.user,password:a.pass});const code=r.errorCode!==undefined?r.errorCode:r.code;if(code){setError(r.errorMessage||r.message||'登录失败');setLoading('');return}message.success('已登录：'+a.name);await new Promise(r=>setTimeout(r,350));window.location.href='/Forguncy/'+encodeURIComponent('维修申请单_PC')}catch(e){setError(e.message||'登录失败');setLoading('')}}\n function go(n){window.location.href='/Forguncy/'+encodeURIComponent(n)}\n return <div style={{minHeight:'100%',background:'linear-gradient(145deg,#f4f7fb 0%,#fff 55%,#f7f1f3 100%)',padding:'32px 20px',boxSizing:'border-box'}}><div style={{maxWidth:1120,margin:'0 auto'}}><div style={{textAlign:'center',marginBottom:26}}><div style={{color:'#9b3f55',fontWeight:700,letterSpacing:2}}>LADYMERRY</div><Title level={2} style={{margin:'8px 0'}}>维修申请单 · 演示账号登录</Title><Text type=\"secondary\">点击任意账号卡片，系统自动填入账号和密码并登录</Text></div>{user.UserName?<Alert style={{marginBottom:16}} type=\"info\" showIcon message={'当前已登录：'+(user.FullName||user.UserName)} action={<Space><Button size=\"small\" onClick={()=>go('维修申请单_PC')}>进入工作台</Button><Button size=\"small\" onClick={()=>go('维修申请单_流程演示说明')}>查看流程说明</Button></Space>}/>:null}{error?<Alert style={{marginBottom:16}} type=\"error\" showIcon message={error}/>:null}<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))',gap:16}}>{ACCOUNTS.map(a=><Card key={a.user} hoverable onClick={()=>!loading&&login(a)} style={{borderTop:'4px solid '+(a.color==='blue'?'#1677ff':a.color==='purple'?'#722ed1':a.color==='cyan'?'#13c2c2':a.color==='orange'?'#fa8c16':'#faad14')}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><Title level={4} style={{margin:0}}>{a.name}</Title><Tag color={a.color}>{a.role}</Tag></div><div style={{marginTop:12,lineHeight:1.8}}><div><Text type=\"secondary\">账号：</Text><b>{a.user}</b></div><div><Text type=\"secondary\">密码：</Text><b>{a.pass}</b></div><div style={{color:'#555',marginTop:6}}>{a.desc}</div></div><Button type=\"primary\" block loading={loading===a.user} style={{marginTop:14}} onClick={e=>{e.stopPropagation();login(a)}}>一键登录</Button></Card>)}</div><Card style={{marginTop:22}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:16,flexWrap:'wrap'}}><div style={{flex:'1 1 360px'}}><b>演示导航</b><div style={{color:'#666',marginTop:6,lineHeight:1.7}}>查看客户演示说明，或切换到移动端继续体验；退出登录后可在这里切换其他演示账号。</div></div><Space wrap><Button onClick={()=>go('维修申请单_流程演示说明')}>查看流程演示说明</Button><Button onClick={()=>go('维修申请单_移动端')}>移动端页面</Button>{user.UserName?<Button onClick={()=>props.Forguncy.logOut(true)}>退出当前账号</Button>:null}</Space></div></Card><div style={{textAlign:'center',marginTop:18,color:'#888',fontSize:12}}>东莞市乐美智能科技有限公司 · 维修申请单演示环境</div></div></div>}\n",
+        "AiConversationOwnerId": "88641b36a6234c7f8108c0c238163675",
+        "Properties": [],
+        "DataSources": [],
+        "ImageDataSource": [],
+        "Permissions": [],
+        "EventHandlers": [],
+        "AvailableServerCommands": [
+          {
+            "Name": "DemoQuickLogin"
+          }
+        ],
+        "UploadLimit": {
+          "ExtensionFilter": ".jpg, .jpeg, .png, .gif, .bmp, .xlsx, .docx, .doc, .xls, .pdf"
+        },
+        "Libraries": 1,
+        "FrontendLibraries": []
+      }
+    }
+  },
+  "StyleDatas": {
+    "Types": {
+      "Strs": [
+        "Body"
+      ]
+    },
+    "SheetStyle": {
+      "FontFamily": 0,
+      "FontSize": -999.0
+    }
+  },
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "PermissionData": {
+      "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionData, Forguncy.RbacPermission.Core",
+      "permissionResource": {
+        "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionResource, Forguncy.RbacPermission.Core"
+      },
+      "permissionBindings": [
+        {
+          "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionBinding, Forguncy.RbacPermission.Core",
+          "roleNames": [
+            "FGC_Anonymous"
+          ]
+        }
+      ]
+    },
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": []
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  }
+}//9Co+qSSV4lxBziZM2qlx2BqSaGgwnjbYIuyUwWOFJzbWnXqani94lPpCvq2aeVu/lLiqC4/QqMkcVyMenD3oUs1ToS9/TfmzqmG4qNGvzAuaREQw/JDsCH6DzndvXyx1whLKpAerH4bHZzmgfhQTlJIOgm42nrevIfTvsavonyBYAadEm6iB5pHcN7gKqK0fcBcJqk7icKWF8jOnqNyMwCvsbX3ZD5qf617RmcgFyZNLcPI/iLAg2UjGMqgnysyfAN7/r6gAiPqoJNZnmIQJeem0wzLeYal2MjBcDtyQDP0JipWfHLgjDGbLzuQcAsKAQVUXywqQcOPhjdIMLd8QGvFLvDvinNSKfBfWYtIpsNedfTtsv57JM1mlwDm3XXx2xfFD8Jl9O/MbwrPkDqNJFPk2rCiwCDoDg7acVVcVmLodFhNA6mj3RFXBCGSPeMiA9S6bnnRELh9LD5/QLmn7s4aSNyFaZe7M/uABHVu2g509y//jSsrm+vd7mcbkgBR+YwN6Cf7FDFIslZRJVgPC0MPEgyig1YTW7QtTHN4ri63D6tqON/BcKt/HuJOVJwMgj2aLMVFOy8L6QREDz+mMa4k0peoD6o2Fej0iBxZl9Pl0LL0h4nMLzSWjU0W6Fqf4gllMUZHPhGqPhkg0et6tEwJnZgpKLYR2FPBIshd+P3pnY5utsy6PEmliinFYLfvOP1dyTctRKP4L6qVdn1w4F/TglvHjXgWxRIYPk6qDdIZUay6xXd+Zyn1D1749bbitlupFwBBSmVN2e7YQ6ii/7xvikxWyPgowDClU0AUYaUTnJl6E9cEGE+BYgzlrWa5kMxJ/RCZWi5fYUena6hrWkM2Gb7Vg3gqVPnEqcqYeWsRzz2EHlVrKvbBmxvxMa5Lh8uEDk7FvkjwMDrxgaHA0tKIi9JfLUnQD2aa2L4dgaI/KjswU6P+cRfB8cVMeCirJMA2YNOD4Ov0FUoCqWujrXLblI3V4FjUHzHhIXzfuApiZF81HV9hWlMg+qUBjyXZWONWiOoU+CCoIVMifK8ooGsr72jJCLvP4xiooWXyEeyeKXGbkiZ4g3xYJ4Vsyg4qbmA0WoBcsRT/JBAVB/HKYJXsadeEfAvf1MiJZAHCecaQgDRHkeTniJpeeyRGt61Y5zSAisggmMs4NwGuSYFAB2X+97MaejnvzYqc6twrX9HBzREpzsA4mjeiXCtkOHt/RCQQoIXi06b1ErRLMY/Jl8iO1ol3uwUSqJznJCzgi+im5Iozb0sbPa6/gDQFq0oljJWcNXKpu4G5bAFmyj75wHyMKbDI9xRLUs9NTHYXl+nl2NnvlL6h4OQU7pYC5XqAfe0+ENSUmXTBOD0As9KYD5sFmLP7s65L/oddcs7L724PNAt6R1NzdGVW7QRpMIIee2WlAmqWYkD7R2AyqHzCwjFIw4xUwn0DfV3Y2sTm/sJqHtHs0xbqFf9yZP301tKBMpBfz8NrQHjLqJrw0f7YwM7aFmwieJ/iVaauIs7N3o3XWA4IQKdh4c6InklkfDk/XpiEisw1iAq7Y/WPcoimsQDGO/aDteETjKDEZ4QJh9cop1PmkeYanzqsLmzmnhpHT87DEEsbd7yNUK730GP01C/Rw/o//Glqbynl2zGJRLS8kkfiUPqhxlo1dafPzsfHIwyeHORVreDxAzeFLFvaetOsLx2pZpQDCJ2hoMhdjMF1BStEZ64wayx8+HZZ/b/sBV2/FmOgzr8pZ4PXN+YigBVj7s11G2hu8jA2eXmPm8nDyQCXdauvbwcSO6MYCejsccjz8ijoRtVSYhXP0rsIPFtxsQ+VCdCA/HYD3NHMV2JBbg+GCEAIpSor9prvvWYwIxBZEldzVrlNZwKPKxuGZkCK78TZfESsbaVZ7cTsSKlPgfaWw2AC76yLbWFkEIuMatuBM6N5dQuHYsaxdpjBmfQ==|1944

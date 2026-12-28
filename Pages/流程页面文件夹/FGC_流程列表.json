@@ -1,0 +1,336 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "1": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 30.0
+        }
+      },
+      "2": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 40.0
+        }
+      },
+      "3": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "8": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "9": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "10": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "11": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "12": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      }
+    },
+    "Count": 13
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "4": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "6": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "13": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "15": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "26": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "29": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "31": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "33": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "34": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      }
+    },
+    "InLogicalVisibleIndexes": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "Count": 35
+  },
+  "Values": {
+    "2,29": "发起"
+  },
+  "AttachInfos": {
+    "1,1": {
+      "ListViewInfo": {
+        "Name": "表格1",
+        "TableName": "ACT_RE_PROCDEF_View",
+        "RowIndex": 1,
+        "ColumnIndex": 1,
+        "RowCount": 11,
+        "ColumnCount": 33,
+        "SqlCondition": {
+          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+          "ColumnBindingInfo": {
+            "TableName": "ACT_RE_PROCDEF_View",
+            "ColumnName": "SUSPENSION_STATE_",
+            "GUID": "4c193bb5-c29b-4888-9d7c-69f3d395dc16"
+          },
+          "Value": "1"
+        },
+        "TopCondition": null,
+        "ListViewStyleName": "_RS_ListStyle2",
+        "ShowColumnHeaderInDesigner": true,
+        "ShowEditStatusIcon": true,
+        "UseSimpleBar": true,
+        "ColumnOperation": 2
+      }
+    },
+    "2,1": {
+      "BindingInfo": {
+        "TableName": "ACT_RE_PROCDEF_View",
+        "ColumnName": "NAME_",
+        "GUID": "6c34aa0f-c172-4b71-b748-4109f9ecea84"
+      }
+    },
+    "2,8": {
+      "BindingInfo": {
+        "TableName": "ACT_RE_PROCDEF_View",
+        "ColumnName": "DESCRIPTION_",
+        "GUID": "a45050c7-5859-4f06-ab34-9608085bd711"
+      }
+    },
+    "2,21": {
+      "BindingInfo": {
+        "TableName": "ACT_RE_PROCDEF_View",
+        "ColumnName": "VERSION_",
+        "GUID": "1c16cdc4-5170-4f4c-998d-b97c692d8673"
+      }
+    },
+    "2,25": {
+      "BindingInfo": {
+        "TableName": "ACT_RE_PROCDEF_View",
+        "ColumnName": "ID_",
+        "GUID": "cc90b245-b3f9-498b-8074-73b78b132405"
+      }
+    },
+    "2,29": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.ProcessStartCommand, ServerDesignerCommon",
+            "ProcessDefinitionId": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=FGC_流程列表!Z3"
+            },
+            "StartType": 1,
+            "ReturnResultName": "发起流程结果",
+            "BreakpointIdentity": "45d21a46-711d-48ce-a034-55f6d872b935"
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=FGC_流程列表!发起流程结果.TaskExists"
+                      }
+                    ]
+                  },
+                  "value": "1"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowPopupCommand, ServerDesignerCommon",
+                    "PageName": "FGC_任务详情",
+                    "BreakpointIdentity": "28d5a6cf-e5e2-420d-b119-bb9b9fa1eb2d"
+                  }
+                ],
+                "Comments": "如果流程发起后，存在当前用户正在办理的任务，那么弹出任务详情页面",
+                "ID": "7e425c71-d0c1-42eb-89f0-2ae6a58bfe78"
+              }
+            ],
+            "BreakpointIdentity": "73703c7e-0774-4829-8406-788be9dbd841"
+          }
+        ],
+        "Text": "发起",
+        "TemplateKey": "流程样式2"
+      }
+    }
+  },
+  "StyleDatas": {
+    "Styles": [
+      {
+        "Background": 0,
+        "FontWeight": 1,
+        "Foreground": 2,
+        "TextIndent": 20,
+        "HorizontalAlignment": 3
+      },
+      {
+        "Background": 0,
+        "FontFamily": 4,
+        "FontWeight": 1,
+        "Foreground": 2,
+        "TextIndent": 20,
+        "HorizontalAlignment": 3
+      },
+      {
+        "Background": 0,
+        "FontFamily": 4,
+        "FontWeight": 1,
+        "Foreground": 2,
+        "Formatter": 5
+      },
+      {
+        "FontFamily": 4,
+        "FontSize": 13.333333333333332,
+        "Foreground": 6,
+        "TextIndent": 20,
+        "HorizontalAlignment": 3
+      },
+      {
+        "FontFamily": 4,
+        "FontSize": 13.333333333333332,
+        "Foreground": 6,
+        "TextIndent": 24,
+        "HorizontalAlignment": 3
+      },
+      {
+        "FontFamily": 4,
+        "FontSize": 13.333333333333332,
+        "Foreground": 6,
+        "HorizontalAlignment": 7
+      },
+      {
+        "FontSize": 13.333333333333332,
+        "Foreground": 6,
+        "TextIndent": 20,
+        "HorizontalAlignment": 3
+      },
+      {
+        "FontFamily": 4,
+        "FontSize": 13.333333333333332,
+        "HorizontalAlignment": 7
+      },
+      {
+        "FontFamily": 4,
+        "HorizontalAlignment": 7
+      }
+    ],
+    "Types": {
+      "Strs": [
+        "#FFF3F9FC",
+        "Bold",
+        "Text 1 50",
+        "Left",
+        "Body",
+        "[AUTO]General",
+        "Text 1 25",
+        "Center"
+      ]
+    },
+    "CellStyles": {
+      "1,1": 0,
+      "1,8": 1,
+      "1,21": 1,
+      "1,25": 0,
+      "1,29": 2,
+      "2,1": 3,
+      "2,8": 4,
+      "2,21": 5,
+      "2,25": 6,
+      "2,29": 7,
+      "2,30": 8
+    },
+    "SheetStyle": {
+      "FontFamily": 4,
+      "FontSize": -999.0
+    }
+  },
+  "Spans": [
+    "2,1,1,7",
+    "2,8,1,13",
+    "2,25,1,4",
+    "2,29,1,5",
+    "3,1,9,33",
+    "2,21,1,4",
+    "1,1,1,7",
+    "1,8,1,13",
+    "1,21,1,4",
+    "1,25,1,4",
+    "1,29,1,5"
+  ],
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "MobilePageName": "FGC_流程列表_手机版",
+    "Title": "流程列表",
+    "AuthorizeInfo": {
+      "VisitMode": 2
+    },
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": [],
+    "RelatedDataTableName": "ACT_RE_PROCDEF_View"
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  }
+}//S+inJ8m4Jj6VteKuZZGFEGSuRWcME7J9Xvg5DYDtLYyUvbUqFJ28b7iAGtOcCFaCn9n+0TwCttIe/PIUeDdsp4VjBBP4U94NxQ4In6sZn4PxZKtWH8sa9Xn00dmb4BXVPu+bsrD0hgrJQIH1N1MRxEbc2Yw4kwMZlrlRzyTsa5kmBsYMPmXQyKhlZzIC405YIxQVzGItfA/UmJ0KPvkr5jMQSG/zD9SV/CyXmMDCB5oyEjsAUhFLdBJayhU7omQBGGSfmndNWi+kak2w9XZI3L5y/F8+Ih0Kz5sSVmx86SX+OVkl/OVhzBMCpkLtw34S/Fhtnb/bQc3GJ+9mFcQqPgZuoVrIbA2pZ8ng6w1OzQARVIteWgWCqSa+CwFskFMM1oHus0KSgcHz7GDvnyCHvuktrbWK4OU3ctrUwjQEiAktSFRvtdPQUsFK1xl2HO4w/LbnwZFBBvLf1lYHqWydjKW+wwk179Ghix104vQ99ka7BWGOVTVOGlgemzDYuRipF+3DY7wCjVMyRThPNJp6na+Xx2pzJ1FMSkXm1xTpGCjTJHFoVB4K3+HIF/ofvWOm2x8/DZtdpCl3U4by+eaatMP3Mks2Qd5PznSr17dSjtCRl3cqQ0U7mcuuo1v/ZcLO9hja93UnX1GEDdcsHLn0P/X3rQI0qdEJ1QxIqvZ6gK0LGeTXvLWff3tPzbfhpY6suX/1iRHNNjLmdUgaaQ+e7YIjGcYYwPXLK6YPBf8Sf7Ya6n5zTGMSkhiM9m6jGNdCjDjDpW5ZR/jflxCoQoReGyfE48d6dMgu1Ek3jdt8lfco8LXZsFiJYMEXxlDUpw6H9he0V2XrzpafL8sIbgUP/0HTBdiuNdC4VwbrsJhj0pdFT1ymORE6odZ0tOrdCJ+j2m5xMPcnxr6E+uNDQCjPq1Nn7JqCszV3F3joPBElZgbQU0hLeFPhdXVbBzDyGe4XxLBfEhREa8eIkFtYG4CV10/4/Ey3QWGwBs2/fRFK0BRTfynmBU1Je6693HacGDEu+5xc2EVqFz+yUufdEEnVVEbz/avUonT/n/p2/D3Dtk66yHRgS9L/H1WaCKIu17kFqVKv1gL7YlrFj896p65Aqd2DcrYmsXZG03FlbO2pJsjaQd7t5tKhX75GBEgsZGuzyl5wirX/m3/DFH7RaHXex9/QT5X6uptkd+ZBo0X2RDv2iJjjOp993TnMGJNwPs7A2+2XxezhshCOMtRTBNatfPC9Fh2mr3jIg7yUKwXNmlzGC+tKpWlR259ra6MWun0bpT2MN8Tu8wvGnxxMXDTaxEJI/ws081iATyI9QFuXVl5yosqRwNuOeF89daanv9wMDx9aOjVcOrmSplTMVrbUVKsZ/dnhNAZqa6BXxo6KQy1eSSm2Q51x2ORDgsU9uJ2s3din9HhlCZrBV7JRpSWcbDI9G6jnzoRs5U4+q3mrk+AFuntvMbFXsL/qfMfnstWUolyChk793bvkBYeh41qgbFngpzffipQbulygBsGGH9s+GjlPXWU+546hSaLfcglWU28qQZA7tN3dxIazyKqmK63f1pVhpedRwXR7RoAmmPf5cwAberi6JHZ6w8QQEl/aoINOTpMPNsP0E05rD7Zu4Ed5maKqd3VSbNP87Q7LmMzFhKADMiV7fr9le/VP4N/BRq2rBxytabsYh2ZTOVc5xKvUKicso7Luj1F+xzjlCKe/iqMpYjWAAhVHt0CiPQkTarGdoYJkKPiVHM516V4yvb5ZN/e96pg07/76eFCf1EfB9+7NPD1TX7iDl/UwnTOJpSa6XYH6TkSek55Hj6tc/R9n/fDLA3LbtCA2+UdnZZm/jrQFfMyTsOMxZc6YLh+lG+Vvnp9SZZy2nLhiKdZHDEzLc56juxLgV4C3hLHgppCAlhKi3Nq/i2CNgvZiaaAqAuslfFa/2SSP8BDIs2cb+A==|1944

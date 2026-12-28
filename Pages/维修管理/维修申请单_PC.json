@@ -1,0 +1,646 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 800.0,
+          "Mode": 2,
+          "MinLength": {
+            "Value": 800.0,
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 1,
+    "DefaultSize": 800.0
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 1200.0,
+          "Mode": 2,
+          "MinLength": {
+            "Value": 1200.0,
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 1,
+    "DefaultSize": 1200.0
+  },
+  "AttachInfos": {
+    "0,0": {
+      "CellType": {
+        "$type": "ReactCellType.ReactCellTypeCellType, ReactCellType",
+        "Code": "\nconst {Button,Card,Input,Select,DatePicker,Table,Tag,Space,Modal,message,Alert,Spin,Empty,Divider,Typography,Checkbox,Tabs,Badge}=antd;\nconst {TextArea}=Input; const {Title,Text}=Typography;\nconst ACTIVE=[\"待申请部门审核\",\"待维修部门确认\",\"待维修部门请购\",\"待采购部门请购\",\"待申请部门验收\",\"待财务付款审核\"];\nconst EDITABLE=[\"草稿\",\"退回待修改\"];\nconst COLORS={\"草稿\":\"default\",\"退回待修改\":\"orange\",\"待申请部门审核\":\"blue\",\"待维修部门确认\":\"blue\",\"待维修部门请购\":\"processing\",\"待采购部门请购\":\"processing\",\"待申请部门验收\":\"purple\",\"待财务付款审核\":\"gold\",\"无需维修\":\"default\",\"已完成\":\"success\"};\nconst toDay=v=>{if(!v)return null;if(typeof v===\"number\")return dayjs(new Date(Date.UTC(1899,11,30)+Math.round(v*86400000)));const x=dayjs(v);return x.isValid()?x:null;}; const fmt=v=>{const x=toDay(v);return x?x.format(\"YYYY-MM-DD\"):\"-\";};\nconst rc=r=>(r.errorCode!==undefined?r.errorCode:r.code);\nconst roleOf=u=>u.Role||(Array.isArray(u.Roles)?u.Roles[0]:\"\")||\"\";\nconst canEdit=(r,u)=>roleOf(u)===\"LM_RepairApplicant\"&&EDITABLE.includes(r.状态);\nconst canDelete=(r,u)=>[\"LM_RepairApplicant\",\"Administrator\"].includes(roleOf(u));\nfunction isTask(r,role){if(role===\"LM_RepairApplicant\")return EDITABLE.includes(r.状态);if(role===\"LM_RepairDeptReviewer\")return [\"待申请部门审核\",\"待申请部门验收\"].includes(r.状态);if(role===\"LM_RepairMaintenance\")return [\"待维修部门确认\",\"待维修部门请购\"].includes(r.状态);if(role===\"LM_RepairPurchasing\")return r.状态===\"待采购部门请购\";if(role===\"LM_RepairFinance\")return r.状态===\"待财务付款审核\";if(role===\"Administrator\")return ACTIVE.includes(r.状态);return false}\nfunction Field(p){return <div style={{gridColumn:p.wide?\"1 / -1\":\"auto\",minWidth:0}}><div style={{fontSize:13,color:\"#666\",marginBottom:6}}>{p.label}</div>{p.children}</div>}\nfunction Paper(p){const r=p.row,items=p.items,logs=p.logs;if(!r)return null;const c={border:\"1px solid #bbb\",padding:\"9px 11px\",verticalAlign:\"top\",background:\"#fff\"},l={...c,fontWeight:600,background:\"#f5f5f3\",whiteSpace:\"nowrap\"};return <div style={{background:\"#fff\",border:\"1px solid #ddd\",padding:p.mobile?\"16px\":\"28px 32px\",boxShadow:\"0 2px 10px rgba(0,0,0,.06)\"}}><div style={{display:\"flex\",justifyContent:\"space-between\",gap:12,flexWrap:\"wrap\",marginBottom:14}}><div><div style={{color:\"#9b3f55\",fontWeight:700,letterSpacing:2}}>LADYMERRY</div><div>东莞市乐美智能科技有限公司</div></div><div style={{textAlign:\"center\",flex:1}}><div style={{fontSize:p.mobile?21:24,fontWeight:700,letterSpacing:3}}>维修申请单</div><Text type=\"secondary\">表单编号：LM-FM-AD-47</Text></div><div style={{fontSize:12,color:\"#666\",textAlign:\"right\"}}>{r.申请编号}<br/>来源：{r.来源渠道}</div></div><div style={{overflowX:\"auto\"}}><table style={{width:\"100%\",minWidth:p.mobile?650:0,borderCollapse:\"collapse\",fontSize:14}}><tbody><tr><td style={l}>申请人</td><td style={c}>{r.申请人}</td><td style={l}>申请部门</td><td style={c}>{r.申请部门}</td><td style={l}>申请日期</td><td style={c}>{fmt(r.申请日期)}</td></tr><tr><td style={l}>维修类别</td><td style={c}>{r.维修类别||\"-\"}</td><td style={l}>校验设备/仪器</td><td style={c}>{r.是否校验设备?\"是\":\"否\"}</td><td style={l}>当前状态</td><td style={c}>{r.状态}</td></tr></tbody></table><table style={{width:\"100%\",minWidth:p.mobile?650:0,borderCollapse:\"collapse\",fontSize:14,marginTop:-1}}><thead><tr><th style={l}>序号</th><th style={l}>维修设备/项目</th><th style={l}>维修原因说明</th><th style={l}>需求日期</th><th style={l}>维修结果</th></tr></thead><tbody>{items.map((x,i)=><tr key={x.ID||i}><td style={c}>{i+1}</td><td style={c}>{x.设备或项目名称}</td><td style={c}>{x.维修原因说明}</td><td style={c}>{fmt(x.需求日期)}</td><td style={c}>{x.维修结果||\"-\"}</td></tr>)}</tbody></table></div><div style={{marginTop:14,fontWeight:700}}>签核记录</div><div style={{display:\"grid\",gridTemplateColumns:p.mobile?\"1fr\":\"1fr 1fr\",gap:10,marginTop:8}}>{[[\"申请部门审核\",r.申请部门审核结果,r.申请部门审核人,r.申请部门审核时间],[\"维修部门确认\",r.维修部门确认结果,r.维修部门确认人,r.维修部门确认时间],[\"请购办理\",r.请购办理结果,r.请购办理人,r.请购办理时间],[\"申请部门验收\",r.验收结果,r.验收人,r.验收时间],[\"财务付款审核\",r.财务审核结果,r.财务审核人,r.财务审核时间]].map((x,i)=><div key={i} style={{border:\"1px solid #ddd\",padding:10,background:\"#fafafa\"}}><b>{x[0]}</b><div>{x[1]||\"待办理\"}</div><Text type=\"secondary\">{x[2]||\"\"} {fmt(x[3])}</Text></div>)}</div><div style={{marginTop:14}}><b>备注：</b><div style={{lineHeight:1.8,color:\"#444\"}}>{r.备注||\"无\"}</div></div><div style={{marginTop:14,fontSize:12,color:\"#666\",lineHeight:1.8}}><div>1、自行维修配件及耗材请购由维修部门凭申请栏、维修栏签核完成的申请单发起。</div><div>2、委外维修由采购部门凭申请栏、维修栏签核完成的申请单发起采购。</div><div>3、财务部凭申请栏、维修栏及验收栏签核完成的申请单付款审核。</div></div><Divider/><b>流转记录</b>{logs.length?logs.map((x,i)=><div key={x.ID||i} style={{padding:\"5px 0\",borderBottom:\"1px dashed #eee\",fontSize:13}}>{(toDay(x.操作时间)||dayjs()).format(\"YYYY-MM-DD HH:mm\")} · {x.节点名称} · {x.动作} · {x.操作人}{x.意见?\" · \"+x.意见:\"\"}</div>):<Text type=\"secondary\">暂无流转记录</Text>}</div>}\nfunction App(){\n const mobile=!!props.mobile||window.innerWidth<768; const user=props.Forguncy.getCurrentUser(); const role=roleOf(user);\n const A=useDataSource(\"Applications\",{top:500,orderBySqlParams:[{ColumnName:\"ID\",Order:\"DESC\"}]}); const D=useDataSource(\"Details\",{top:2000}); const L=useDataSource(\"Logs\",{top:2000,orderBySqlParams:[{ColumnName:\"ID\",Order:\"DESC\"}]});\n const [view,setView]=React.useState(\"list\"),[tab,setTab]=React.useState(role===\"LM_RepairApplicant\"?\"todo\":\"todo\"),[selectedId,setSelectedId]=React.useState(null),[form,setForm]=React.useState(null),[kw,setKw]=React.useState(\"\"),[sf,setSf]=React.useState(\"\"),[src,setSrc]=React.useState(\"\"),[dates,setDates]=React.useState(null),[busy,setBusy]=React.useState(false),[actText,setActText]=React.useState(\"\"),[comment,setComment]=React.useState(\"\"),[det,setDet]=React.useState(\"自行维修\");\n const rows=A.data||[], allItems=D.data||[], logs=L.data||[]; const sel=rows.find(x=>x.ID===selectedId); const itemsOf=id=>allItems.filter(x=>x.维修申请ID===id).sort((a,b)=>(a.行号||0)-(b.行号||0));\n async function refresh(){try{await Promise.all([A.reload(),D.reload(),L.reload()])}catch(e){message.error(\"刷新失败\")}}\n async function call(name,params){setBusy(true);try{const r=await props.ServerCommands[name](params);if(rc(r)){message.error(r.errorMessage||r.message||\"操作失败\");return null}message.success(r.message||\"操作成功\");await refresh();return r}catch(e){message.error(e.message||\"操作失败\");return null}finally{setBusy(false)}}\n function fresh(){const n=new Date(),s=n.getFullYear()+String(n.getMonth()+1).padStart(2,\"0\")+String(n.getDate()).padStart(2,\"0\")+\"-\"+String(n.getHours()).padStart(2,\"0\")+String(n.getMinutes()).padStart(2,\"0\")+String(n.getSeconds()).padStart(2,\"0\");return{id:0,expectedVersion:0,requestNo:\"XX-\"+s,sourceChannel:\"线下代录\",applicant:user.FullName||\"陈晓雯\",applicantDept:\"生产部\",applyDate:dayjs(),repairCategory:\"生产类\",calibrationRequired:false,equipmentSummary:\"\",remark:\"\",ownerUser:user.UserName||\"repair_applicant\",items:[{设备或项目名称:\"\",维修原因说明:\"\",需求日期:dayjs().add(3,\"day\"),维修结果:\"\"}]}}\n function openNew(){if(role!==\"LM_RepairApplicant\"){message.warning(\"请使用申请人账号新增维修申请\");return}setForm(fresh());setView(\"form\")}\n function openEdit(r){const its=itemsOf(r.ID).map(x=>({设备或项目名称:x.设备或项目名称,维修原因说明:x.维修原因说明,需求日期:x.需求日期?toDay(x.需求日期):dayjs().add(3,\"day\"),维修结果:x.维修结果||\"\"}));setForm({id:r.ID,expectedVersion:r.版本号||1,requestNo:r.申请编号,sourceChannel:r.来源渠道,applicant:r.申请人,applicantDept:r.申请部门,applyDate:toDay(r.申请日期),repairCategory:r.维修类别||\"生产类\",calibrationRequired:!!r.是否校验设备,equipmentSummary:r.设备项目摘要||\"\",remark:r.备注||\"\",ownerUser:r.归属用户||user.UserName,items:its.length?its:[{设备或项目名称:\"\",维修原因说明:\"\",需求日期:dayjs().add(3,\"day\"),维修结果:\"\"}]});setView(\"form\")}\n function openDetail(r){setSelectedId(r.ID);setActText(\"\");setComment(\"\");setDet(r.维修判定||\"自行维修\");setView(\"detail\")}\n const patch=(k,v)=>setForm(f=>({...f,[k]:v})); const patchItem=(i,k,v)=>setForm(f=>{const a=[...f.items];a[i]={...a[i],[k]:v};return{...f,items:a}});\n async function save(){if(!form.requestNo||!form.applicant||!form.applicantDept||!form.applyDate){message.error(\"请填写必填信息\");return}if(!form.items.length||form.items.some(x=>!x.设备或项目名称||!x.维修原因说明)){message.error(\"至少填写一条完整维修明细\");return}const p={id:form.id,expectedVersion:form.expectedVersion,requestNo:form.requestNo,sourceChannel:form.sourceChannel,applicant:form.applicant,applicantDept:form.applicantDept,applyDate:form.applyDate.format(\"YYYY-MM-DD\"),repairCategory:form.repairCategory,calibrationRequired:!!form.calibrationRequired,equipmentSummary:form.items.map(x=>x.设备或项目名称).filter(Boolean).join(\"、\"),remark:form.remark,ownerUser:form.ownerUser,items:form.items.map(x=>({设备或项目名称:x.设备或项目名称,维修原因说明:x.维修原因说明,需求日期:x.需求日期?x.需求日期.format(\"YYYY-MM-DD\"):null,维修结果:x.维修结果||\"\"}))};const r=await call(\"SaveRepairApplication\",p);if(r){setSelectedId(r.applicationId||form.id);setView(\"list\")}}\n function del(r){Modal.confirm({title:\"物理删除维修申请单？\",content:\"将终止关联工作流，并永久删除申请单、全部维修明细及流程关联，删除后不可恢复。\",okText:\"确认删除\",okType:\"danger\",cancelText:\"取消\",onOk:async()=>{await call(\"DeleteWeChatDraft\",{id:r.ID,actor:user.UserName||\"repair_applicant\"})}})}\n async function act(name,label){if(name===\"ReturnRepairToApplicant\"&&!comment.trim()){message.error(\"请填写退回原因\");return}const p={id:sel.ID,comment:comment||label};if(name===\"ReturnRepairToApplicant\")p.actor=user.FullName||user.UserName;if([\"CompleteSelfProcurement\",\"CompleteExternalProcurement\",\"CompleteRepairAcceptance\",\"ApproveRepairFinance\"].includes(name))p.resultText=actText||label;const r=await call(name,p);if(r)setView(\"list\")}\n if(A.error||D.error||L.error)return <Alert type=\"error\" message=\"数据加载失败\" action={<Button onClick={refresh}>重试</Button>}/>;\n const filtered=rows.filter(r=>{const k=kw.trim().toLowerCase(),rel=itemsOf(r.ID),hay=[r.申请编号,r.申请人,r.申请部门,r.设备项目摘要,r.维修判定,...rel.flatMap(x=>[x.设备或项目名称,x.维修原因说明,x.维修结果])].filter(Boolean).join(\" \").toLowerCase();if(k&&!hay.includes(k))return false;if(sf&&r.状态!==sf)return false;if(src&&r.来源渠道!==src)return false;if(dates&&dates[0]&&dates[1]){const x=toDay(r.申请日期);if(x.isBefore(dates[0],\"day\")||x.isAfter(dates[1],\"day\"))return false}return true}).filter(r=>tab!==\"todo\"||isTask(r,role));\n const top=<div style={{display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",gap:12,flexWrap:\"wrap\",marginBottom:14}}><div><Title level={3} style={{margin:0}}>维修申请单</Title><Text type=\"secondary\">东莞市乐美智能科技有限公司</Text></div><Space wrap><Tag color=\"blue\">{user.FullName||user.UserName||\"未登录\"}</Tag><Button onClick={()=>props.Forguncy.logOut(true)}>退出登录</Button>{role===\"LM_RepairApplicant\"?<Button type=\"primary\" onClick={openNew}>新增维修申请</Button>:null}</Space></div>;\n if(view===\"form\"&&form)return <div style={{padding:mobile?10:24,maxWidth:1180,margin:\"0 auto\"}}>{top}<Card title={form.id?\"修改维修申请单\":\"新增维修申请单\"} extra={<Space><Button onClick={()=>setView(\"list\")}>取消</Button><Button type=\"primary\" loading={busy} onClick={save}>保存草稿</Button></Space>}><div style={{textAlign:\"center\",marginBottom:16}}><Text style={{color:\"#9b3f55\",fontWeight:700}}>LADYMERRY · 东莞市乐美智能科技有限公司</Text><Title level={2} style={{margin:\"6px 0 0\",letterSpacing:3}}>维修申请单</Title><Text type=\"secondary\">表单编号：LM-FM-AD-47</Text></div><div style={{display:\"grid\",gridTemplateColumns:mobile?\"1fr\":\"repeat(3,minmax(0,1fr))\",gap:14}}><Field label=\"申请编号 *\"><Input value={form.requestNo} onChange={e=>patch(\"requestNo\",e.target.value)}/></Field><Field label=\"来源渠道\"><Select style={{width:\"100%\"}} value={form.sourceChannel} disabled={form.id>0} onChange={v=>patch(\"sourceChannel\",v)} options={[{value:\"线下代录\",label:\"线下代录\"},{value:\"微信\",label:\"微信\"}]}/></Field><Field label=\"申请人 *\"><Input value={form.applicant} onChange={e=>patch(\"applicant\",e.target.value)}/></Field><Field label=\"申请部门 *\"><Input value={form.applicantDept} onChange={e=>patch(\"applicantDept\",e.target.value)}/></Field><Field label=\"申请日期 *\"><DatePicker style={{width:\"100%\"}} value={form.applyDate} onChange={v=>patch(\"applyDate\",v)}/></Field><Field label=\"维修类别\"><Select style={{width:\"100%\"}} value={form.repairCategory} onChange={v=>patch(\"repairCategory\",v)} options={[{value:\"生产类\",label:\"生产类\"},{value:\"非生产类\",label:\"非生产类\"}]}/></Field><Field label=\"是否校验设备/仪器\"><Checkbox checked={form.calibrationRequired} onChange={e=>patch(\"calibrationRequired\",e.target.checked)}>需要品质部校验（本 Demo 仅登记）</Checkbox></Field></div><Divider orientation=\"left\">维修明细</Divider>{form.items.map((x,i)=><div key={i} style={{display:\"grid\",gridTemplateColumns:mobile?\"1fr\":\"1.2fr 2fr 1fr 1fr auto\",gap:10,marginBottom:10,alignItems:\"end\"}}><Field label={\"设备/项目名称 \"+(i+1)}><Input value={x.设备或项目名称} onChange={e=>patchItem(i,\"设备或项目名称\",e.target.value)}/></Field><Field label=\"维修原因说明\"><Input value={x.维修原因说明} onChange={e=>patchItem(i,\"维修原因说明\",e.target.value)}/></Field><Field label=\"需求日期\"><DatePicker style={{width:\"100%\"}} value={x.需求日期} onChange={v=>patchItem(i,\"需求日期\",v)}/></Field><Field label=\"维修结果\"><Input value={x.维修结果} onChange={e=>patchItem(i,\"维修结果\",e.target.value)}/></Field><Button danger disabled={form.items.length===1} onClick={()=>setForm(f=>({...f,items:f.items.filter((_,j)=>j!==i)}))}>删除行</Button></div>)}<Button type=\"dashed\" onClick={()=>setForm(f=>({...f,items:[...f.items,{设备或项目名称:\"\",维修原因说明:\"\",需求日期:dayjs().add(3,\"day\"),维修结果:\"\"}]}))}>+ 增加明细</Button><Divider orientation=\"left\">备注</Divider><TextArea rows={4} value={form.remark} onChange={e=>patch(\"remark\",e.target.value)}/></Card></div>;\n if(view===\"detail\"&&sel){const canSubmit=role===\"LM_RepairApplicant\"&&EDITABLE.includes(sel.状态),canDept=role===\"LM_RepairDeptReviewer\"&&sel.状态===\"待申请部门审核\",canMaint=role===\"LM_RepairMaintenance\"&&sel.状态===\"待维修部门确认\",canSelf=role===\"LM_RepairMaintenance\"&&sel.状态===\"待维修部门请购\",canBuy=role===\"LM_RepairPurchasing\"&&sel.状态===\"待采购部门请购\",canAccept=role===\"LM_RepairDeptReviewer\"&&sel.状态===\"待申请部门验收\",canFin=role===\"LM_RepairFinance\"&&sel.状态===\"待财务付款审核\",canReturn=role!==\"LM_RepairApplicant\"&&ACTIVE.includes(sel.状态)&&(isTask(sel,role)||role===\"Administrator\");const show=canSubmit||canDept||canMaint||canSelf||canBuy||canAccept||canFin||canReturn;return <div style={{padding:mobile?8:24,maxWidth:1180,margin:\"0 auto\"}}>{top}<Card title={<Space wrap><Button onClick={()=>setView(\"list\")}>返回列表</Button><span>{sel.申请编号}</span><Tag color={COLORS[sel.状态]}>{sel.状态}</Tag></Space>} extra={canEdit(sel,user)?<Space><Button onClick={()=>openEdit(sel)}>修改</Button>{canSubmit?<Button type=\"primary\" loading={busy} onClick={()=>act(\"SubmitRepairApplication\",\"提交申请\")}>提交申请</Button>:null}</Space>:null}><Paper row={sel} items={itemsOf(sel.ID)} logs={logs.filter(x=>x.维修申请ID===sel.ID)} mobile={mobile}/>{show?<Card title=\"流程办理\" style={{marginTop:14}}>{canMaint?<div style={{marginBottom:10}}><Text>维修判定：</Text><Select style={{width:180}} value={det} onChange={setDet} options={[\"自行维修\",\"委外维修\",\"不具维修价值\"].map(x=>({value:x,label:x}))}/></div>:null}<Field label=\"办理结果\"><Input value={actText} onChange={e=>setActText(e.target.value)} placeholder=\"请购/验收/付款审核结果\"/></Field><Field label=\"意见或退回原因\"><TextArea rows={3} value={comment} onChange={e=>setComment(e.target.value)} placeholder=\"退回申请人时必填\"/></Field><Space wrap style={{marginTop:12}}>{canDept?<Button type=\"primary\" loading={busy} onClick={()=>act(\"ApproveDepartmentReview\",\"申请资料齐全，审核通过\")}>审核通过</Button>:null}{canMaint?<Button type=\"primary\" loading={busy} onClick={()=>act(det===\"自行维修\"?\"ConfirmSelfRepair\":det===\"委外维修\"?\"ConfirmExternalRepair\":\"CloseNoRepair\",det)}>确认判定</Button>:null}{canSelf?<Button type=\"primary\" loading={busy} onClick={()=>act(\"CompleteSelfProcurement\",actText||\"请购办理完成\")}>完成维修部门请购</Button>:null}{canBuy?<Button type=\"primary\" loading={busy} onClick={()=>act(\"CompleteExternalProcurement\",actText||\"采购办理完成\")}>完成采购部门请购</Button>:null}{canAccept?<Button type=\"primary\" loading={busy} onClick={()=>act(\"CompleteRepairAcceptance\",actText||\"验收通过\")}>完成验收</Button>:null}{canFin?<Button type=\"primary\" loading={busy} onClick={()=>act(\"ApproveRepairFinance\",actText||\"付款审核通过\")}>付款审核通过</Button>:null}{canReturn?<Button danger loading={busy} onClick={()=>act(\"ReturnRepairToApplicant\",\"退回修改\")}>退回申请人修改</Button>:null}</Space></Card>:null}</Card></div>}\n const cols=[{title:\"申请编号\",dataIndex:\"申请编号\",width:175,render:(v,r)=><a onClick={()=>openDetail(r)}>{v}</a>},{title:\"来源\",dataIndex:\"来源渠道\",width:90,render:v=><Tag color={v===\"微信\"?\"green\":\"default\"}>{v}</Tag>},{title:\"设备/项目\",dataIndex:\"设备项目摘要\",ellipsis:true},{title:\"申请人\",dataIndex:\"申请人\",width:90},{title:\"申请日期\",dataIndex:\"申请日期\",width:115,render:fmt},{title:\"状态\",dataIndex:\"状态\",width:145,render:v=><Tag color={COLORS[v]}>{v}</Tag>},{title:\"操作\",width:210,fixed:\"right\",render:(_,r)=><Space><Button type=\"link\" size=\"small\" onClick={()=>openDetail(r)}>查看/办理</Button>{canEdit(r,user)?<Button type=\"link\" size=\"small\" onClick={()=>openEdit(r)}>编辑</Button>:null}{canDelete(r,user)?<Button type=\"link\" danger size=\"small\" onClick={()=>del(r)}>删除</Button>:null}</Space>}];\n const statuses=Object.keys(COLORS).map(x=>({value:x,label:x})); return <div style={{padding:mobile?10:24,maxWidth:1440,margin:\"0 auto\"}}>{top}<Card>{A.loading||D.loading||L.loading?<Spin/>:<Tabs activeKey={tab} onChange={setTab} items={[{key:\"todo\",label:<Badge count={rows.filter(r=>isTask(r,role)).length} offset={[8,0]}>我的待办</Badge>},{key:\"history\",label:\"历史维修申请单\"}]}/>}<div style={{display:\"grid\",gridTemplateColumns:mobile?\"1fr\":\"2fr 1fr 1fr 1.5fr auto\",gap:10,marginBottom:14}}><Input.Search allowClear placeholder=\"模糊查询编号、申请人、设备/项目、维修原因、结果\" value={kw} onChange={e=>setKw(e.target.value)}/><Select allowClear placeholder=\"全部状态\" value={sf||undefined} onChange={v=>setSf(v||\"\")} options={statuses}/><Select allowClear placeholder=\"全部来源\" value={src||undefined} onChange={v=>setSrc(v||\"\")} options={[{value:\"微信\",label:\"微信\"},{value:\"线下代录\",label:\"线下代录\"}]}/><DatePicker.RangePicker value={dates} onChange={setDates}/><Button onClick={()=>{setKw(\"\");setSf(\"\");setSrc(\"\");setDates(null)}}>重置</Button></div><Table rowKey=\"ID\" loading={A.loading} dataSource={filtered} columns={cols} pagination={{pageSize:10,showSizeChanger:false}} scroll={{x:900}} locale={{emptyText:<Empty description={tab===\"todo\"?\"当前账号暂无待办\":\"没有符合条件的维修申请单\"}/>}}/></Card></div>;\n}\n",
+        "AiConversationOwnerId": "c14c589474ea44aa97fb1b92ecd25622",
+        "Properties": [
+          {
+            "PropertyName": "mobile",
+            "PropertyValue": false,
+            "ExampleValue": "false"
+          }
+        ],
+        "DataSources": [
+          {
+            "DataSourceName": "Applications",
+            "DataSource": {
+              "$type": "ServerDesignerCommon.Model.BindingDataSourceModel, ServerDesignerCommon",
+              "TableName": "维修申请单",
+              "BindingInfos": [
+                {
+                  "GUID": "3475b772-622b-421e-ad79-198157b069b1",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "ID",
+                    "GUID": "a4aa8cc5-2057-431b-949d-101f53aee49b"
+                  },
+                  "ColumnName": "ID"
+                },
+                {
+                  "GUID": "9e1ed5c6-12bf-46f1-8bd5-0ce796e454bc",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请编号",
+                    "GUID": "0da00611-6e3c-44b1-8b4d-495a9e47b2dd"
+                  },
+                  "ColumnName": "申请编号"
+                },
+                {
+                  "GUID": "3d6a8243-b20b-445a-a10c-0cf133199040",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "表单模板编号",
+                    "GUID": "2daad609-a8b7-4d49-9dd4-9ca84537880d"
+                  },
+                  "ColumnName": "表单模板编号"
+                },
+                {
+                  "GUID": "d5f8af13-5c63-4a62-ad2c-a0e11ce8d9d8",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "来源渠道",
+                    "GUID": "23c51ca2-b908-4723-ab54-ad8ec289f575"
+                  },
+                  "ColumnName": "来源渠道"
+                },
+                {
+                  "GUID": "5100bb18-e994-4995-b74a-4c2a9dc677ed",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请人",
+                    "GUID": "aaa467e5-eaf6-4b07-beac-79207cab2b64"
+                  },
+                  "ColumnName": "申请人"
+                },
+                {
+                  "GUID": "8b78c977-0b14-4e8e-8a92-309bc6fbf6ea",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请部门",
+                    "GUID": "10c60be3-cf12-41da-9ca1-6b9c3e26746d"
+                  },
+                  "ColumnName": "申请部门"
+                },
+                {
+                  "GUID": "40e0f10e-e6a3-41c9-b6fc-b4d1bde281de",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请日期",
+                    "GUID": "d2fbe922-cb12-4595-9d4c-55802bbd4d38"
+                  },
+                  "ColumnName": "申请日期"
+                },
+                {
+                  "GUID": "db5e1b24-048c-42a8-988d-00c3d4b32e7a",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "维修类别",
+                    "GUID": "b9af2803-b7bb-49cb-a896-d728add5eaa9"
+                  },
+                  "ColumnName": "维修类别"
+                },
+                {
+                  "GUID": "794104b3-f254-4d8f-a272-b1dd2a59e6a2",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "是否校验设备",
+                    "GUID": "e1d4a34e-e0a5-4285-b939-1daa18b267a5"
+                  },
+                  "ColumnName": "是否校验设备"
+                },
+                {
+                  "GUID": "e0c3d876-e5ed-4525-9998-a9243c2ce69b",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "维修判定",
+                    "GUID": "5a888892-5cc1-42fc-94c4-99f57cf651d3"
+                  },
+                  "ColumnName": "维修判定"
+                },
+                {
+                  "GUID": "176e6338-dfc3-4c79-9b74-d949ced6202f",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "设备项目摘要",
+                    "GUID": "a49487ac-6ea2-43c6-80e3-d060ec4e141c"
+                  },
+                  "ColumnName": "设备项目摘要"
+                },
+                {
+                  "GUID": "d3a40e8d-5028-4c17-97fb-e8b6b80da8c3",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "状态",
+                    "GUID": "54d52aef-cb05-4872-87c5-e41ca4dbffec"
+                  },
+                  "ColumnName": "状态"
+                },
+                {
+                  "GUID": "3de44fd8-f9e4-4e31-b0ae-caf85b7810f8",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "版本号",
+                    "GUID": "e2e4493f-9278-47ca-8391-7272608cf9b6"
+                  },
+                  "ColumnName": "版本号"
+                },
+                {
+                  "GUID": "8529abda-5150-4f65-b68e-f94aa02d105c",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "归属用户",
+                    "GUID": "ad44e0d2-8c12-4212-8829-96cbc8b3e30b"
+                  },
+                  "ColumnName": "归属用户"
+                },
+                {
+                  "GUID": "bcf44006-b280-4217-8ad7-19cfbc3e5191",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "是否已提交",
+                    "GUID": "fe142302-dcce-44a7-b05b-870cf8ec8009"
+                  },
+                  "ColumnName": "是否已提交"
+                },
+                {
+                  "GUID": "9f01bd7e-c75a-4b05-938a-3943869c50c9",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请部门审核人",
+                    "GUID": "a3b3d2ed-75e9-496b-a1a8-781aa071dacc"
+                  },
+                  "ColumnName": "申请部门审核人"
+                },
+                {
+                  "GUID": "b1caf335-a99a-42d8-9d09-429b706c3df4",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请部门审核结果",
+                    "GUID": "50227a7e-6fe2-4940-84f1-acd904c408f2"
+                  },
+                  "ColumnName": "申请部门审核结果"
+                },
+                {
+                  "GUID": "4a22470a-f533-4c50-8398-236f64879ec9",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "申请部门审核时间",
+                    "GUID": "cff7eead-5453-4e9c-839b-9762eb66823a"
+                  },
+                  "ColumnName": "申请部门审核时间"
+                },
+                {
+                  "GUID": "2d6d3530-6386-4e9e-953f-1b0894c74c78",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "维修部门确认人",
+                    "GUID": "03b8ba35-9010-4ab1-b6b7-7ff60aa22241"
+                  },
+                  "ColumnName": "维修部门确认人"
+                },
+                {
+                  "GUID": "112907b0-02f4-4049-be51-999aa7f47247",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "维修部门确认结果",
+                    "GUID": "ab2275ad-5780-4f60-9369-4f721e24e470"
+                  },
+                  "ColumnName": "维修部门确认结果"
+                },
+                {
+                  "GUID": "9f67cd6b-8a85-4707-802e-a8a250db442a",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "维修部门确认时间",
+                    "GUID": "510ef0d4-7456-479a-998c-beba57123464"
+                  },
+                  "ColumnName": "维修部门确认时间"
+                },
+                {
+                  "GUID": "4a5cdd8e-0853-46c1-9226-4fe1ed966a8b",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "请购办理人",
+                    "GUID": "4124379f-405e-41c9-afb6-3e224a8fc2e3"
+                  },
+                  "ColumnName": "请购办理人"
+                },
+                {
+                  "GUID": "8c64ee6d-620b-4ee5-9033-88d9345fa42b",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "请购办理结果",
+                    "GUID": "bb8634c4-91a3-4544-b727-d8eb595f24fc"
+                  },
+                  "ColumnName": "请购办理结果"
+                },
+                {
+                  "GUID": "49328a12-aaed-41fb-96b2-cf923804b99e",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "请购办理时间",
+                    "GUID": "3eab0447-63d7-4747-b2c3-8a1ce71a8dd1"
+                  },
+                  "ColumnName": "请购办理时间"
+                },
+                {
+                  "GUID": "270506f0-3a00-4481-acdd-72fd8ede1ad7",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "请购说明",
+                    "GUID": "153575c1-d268-4f89-84e1-2c00f8fca54d"
+                  },
+                  "ColumnName": "请购说明"
+                },
+                {
+                  "GUID": "32ba88a9-b213-4a8a-9661-67a690a84cd6",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "验收人",
+                    "GUID": "612c2588-fffa-4822-94aa-dad3e495a828"
+                  },
+                  "ColumnName": "验收人"
+                },
+                {
+                  "GUID": "fcd71553-d056-4a1e-904e-b538e1c65ff3",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "验收结果",
+                    "GUID": "986f6581-b4c6-4004-a07d-9c9a946a6d1c"
+                  },
+                  "ColumnName": "验收结果"
+                },
+                {
+                  "GUID": "173ca45b-c608-4a94-b0e7-5f044f227563",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "验收时间",
+                    "GUID": "281b3b66-af0a-43aa-9513-16cbf20cf07a"
+                  },
+                  "ColumnName": "验收时间"
+                },
+                {
+                  "GUID": "3285ea13-1709-486e-9590-35558e49890c",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "验收说明",
+                    "GUID": "8465c710-1ed2-46e9-904f-6e8ede355068"
+                  },
+                  "ColumnName": "验收说明"
+                },
+                {
+                  "GUID": "191926ba-f7a7-41db-b500-d8aae919ad90",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "财务审核人",
+                    "GUID": "fa84f875-d4e0-468e-a2ff-cae71f162560"
+                  },
+                  "ColumnName": "财务审核人"
+                },
+                {
+                  "GUID": "8ff8aa87-8113-4729-b5ef-b673de431b92",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "财务审核结果",
+                    "GUID": "15e54790-6126-4823-99b1-cb33141a8740"
+                  },
+                  "ColumnName": "财务审核结果"
+                },
+                {
+                  "GUID": "dd12bd9f-926b-441b-86b7-6864a762718c",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "财务审核时间",
+                    "GUID": "27b591a2-e2cd-409b-9590-6e1aef8560c8"
+                  },
+                  "ColumnName": "财务审核时间"
+                },
+                {
+                  "GUID": "3696a668-a353-4b80-97d2-50515d897b2f",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "财务审核说明",
+                    "GUID": "081fe62a-fb37-425c-8514-ac18c3359f0e"
+                  },
+                  "ColumnName": "财务审核说明"
+                },
+                {
+                  "GUID": "ded97779-2c68-4acf-a306-80b87bedbd34",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "当前担当角色",
+                    "GUID": "fc6c5f3d-3603-4774-9c83-7659ea9ba523"
+                  },
+                  "ColumnName": "当前担当角色"
+                },
+                {
+                  "GUID": "6fdd6466-e4cc-48b2-8365-2b9d07b05d0b",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "最近动作",
+                    "GUID": "105d8ffa-384d-4f6b-a56a-7868443b59b4"
+                  },
+                  "ColumnName": "最近动作"
+                },
+                {
+                  "GUID": "bd7c0d81-d49b-460d-b427-7722f9690e8b",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "最近动作时间",
+                    "GUID": "f47c70d7-59eb-4568-ad62-3c8b76d59f69"
+                  },
+                  "ColumnName": "最近动作时间"
+                },
+                {
+                  "GUID": "024e8260-b306-4f7f-82c2-e827df11688e",
+                  "BindingInfo": {
+                    "TableName": "维修申请单",
+                    "ColumnName": "备注",
+                    "GUID": "2becc4d4-718f-4a35-9ca7-0cec61028dc8"
+                  },
+                  "ColumnName": "备注"
+                }
+              ],
+              "CustomColumns": []
+            }
+          },
+          {
+            "DataSourceName": "Details",
+            "DataSource": {
+              "$type": "ServerDesignerCommon.Model.BindingDataSourceModel, ServerDesignerCommon",
+              "TableName": "维修申请明细",
+              "BindingInfos": [
+                {
+                  "GUID": "b3b719f0-e54b-4d19-9897-fa19a4abb287",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "ID",
+                    "GUID": "ecc39d30-3c68-421b-94e1-91db2e55380a"
+                  },
+                  "ColumnName": "ID"
+                },
+                {
+                  "GUID": "726bbca7-6abc-4a47-a338-82a9837b2e60",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "维修申请ID",
+                    "GUID": "991d0c49-60e9-4a77-96ed-cf36078bcadc"
+                  },
+                  "ColumnName": "维修申请ID"
+                },
+                {
+                  "GUID": "59ecd11d-a2e9-481c-95cb-140ef0cca3bc",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "行号",
+                    "GUID": "dfe1456b-959b-4f39-967f-66ae9a615d35"
+                  },
+                  "ColumnName": "行号"
+                },
+                {
+                  "GUID": "a4581b2c-63a2-4a1d-ad91-e018ebb3d8ae",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "设备或项目名称",
+                    "GUID": "68f1ddf4-13c3-4427-8215-c805d6371339"
+                  },
+                  "ColumnName": "设备或项目名称"
+                },
+                {
+                  "GUID": "ad6b82a7-5a41-483b-9a54-67ce8c39f2c9",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "维修原因说明",
+                    "GUID": "c5e4db0b-0a91-4142-b6df-0b5388c91b98"
+                  },
+                  "ColumnName": "维修原因说明"
+                },
+                {
+                  "GUID": "47ee3a5c-5976-45e2-8aaf-ddb3f927b1e6",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "需求日期",
+                    "GUID": "11055db3-fb62-4c15-9bca-970067badb06"
+                  },
+                  "ColumnName": "需求日期"
+                },
+                {
+                  "GUID": "c03d09fd-915a-471f-9d40-755377910567",
+                  "BindingInfo": {
+                    "TableName": "维修申请明细",
+                    "ColumnName": "维修结果",
+                    "GUID": "e46db317-a57f-47ca-9baa-e707357f2787"
+                  },
+                  "ColumnName": "维修结果"
+                }
+              ],
+              "CustomColumns": []
+            }
+          },
+          {
+            "DataSourceName": "Logs",
+            "DataSource": {
+              "$type": "ServerDesignerCommon.Model.BindingDataSourceModel, ServerDesignerCommon",
+              "TableName": "维修流转日志",
+              "BindingInfos": [
+                {
+                  "GUID": "9a33a57f-76ac-407e-8926-4ac4679c5b00",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "ID",
+                    "GUID": "755025a5-02a9-4f33-a2b5-a9459bbddecd"
+                  },
+                  "ColumnName": "ID"
+                },
+                {
+                  "GUID": "c6327779-c253-478e-80ce-efcc353cc8c1",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "维修申请ID",
+                    "GUID": "2f4c23ef-b3b5-47a5-8966-65eea340e00e"
+                  },
+                  "ColumnName": "维修申请ID"
+                },
+                {
+                  "GUID": "9e82b6eb-afd9-48c7-8e88-b5e47954b327",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "申请编号",
+                    "GUID": "badffde9-daa3-4339-9f21-e848ce8a3fc8"
+                  },
+                  "ColumnName": "申请编号"
+                },
+                {
+                  "GUID": "b10a274d-79a4-4f33-8be0-ca58bb00c9af",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "节点名称",
+                    "GUID": "b5ccab95-aa9c-45e6-8aa9-a4f1f23fb564"
+                  },
+                  "ColumnName": "节点名称"
+                },
+                {
+                  "GUID": "d2891d8f-5414-4b7d-8ee1-25c3c176e2fb",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "动作",
+                    "GUID": "c05dd7d8-4328-4e2c-bbce-b0e3a109a875"
+                  },
+                  "ColumnName": "动作"
+                },
+                {
+                  "GUID": "1eb16db0-65d5-461a-89bc-589d1f84c8a8",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "操作人",
+                    "GUID": "64639a19-be36-4c5f-bb8a-fb8d62c15104"
+                  },
+                  "ColumnName": "操作人"
+                },
+                {
+                  "GUID": "a6338240-f36e-4264-849b-fa0cc69a0fe3",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "意见",
+                    "GUID": "3679f5be-d218-43b4-a7c6-9300eca6479a"
+                  },
+                  "ColumnName": "意见"
+                },
+                {
+                  "GUID": "2c5ee2dc-6e0f-4e66-b1d0-08c08508e5b8",
+                  "BindingInfo": {
+                    "TableName": "维修流转日志",
+                    "ColumnName": "操作时间",
+                    "GUID": "6f8d4b68-7eb9-4561-bda5-474a1499c040"
+                  },
+                  "ColumnName": "操作时间"
+                }
+              ],
+              "CustomColumns": []
+            }
+          }
+        ],
+        "ImageDataSource": [],
+        "Permissions": [],
+        "EventHandlers": [],
+        "AvailableServerCommands": [
+          {
+            "Name": "SaveRepairApplication"
+          },
+          {
+            "Name": "DeleteWeChatDraft"
+          },
+          {
+            "Name": "SubmitRepairApplication"
+          },
+          {
+            "Name": "ApproveDepartmentReview"
+          },
+          {
+            "Name": "ConfirmSelfRepair"
+          },
+          {
+            "Name": "ConfirmExternalRepair"
+          },
+          {
+            "Name": "CloseNoRepair"
+          },
+          {
+            "Name": "CompleteSelfProcurement"
+          },
+          {
+            "Name": "CompleteExternalProcurement"
+          },
+          {
+            "Name": "CompleteRepairAcceptance"
+          },
+          {
+            "Name": "ApproveRepairFinance"
+          },
+          {
+            "Name": "ReturnRepairToApplicant"
+          }
+        ],
+        "UploadLimit": {
+          "ExtensionFilter": ".jpg, .jpeg, .png, .gif, .bmp, .xlsx, .docx, .doc, .xls, .pdf"
+        },
+        "Libraries": 1,
+        "FrontendLibraries": []
+      }
+    }
+  },
+  "StyleDatas": {
+    "Types": {
+      "Strs": [
+        "Body"
+      ]
+    },
+    "SheetStyle": {
+      "FontFamily": 0,
+      "FontSize": -999.0
+    }
+  },
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "MobilePageName": "维修申请单_移动端",
+    "PermissionData": {
+      "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionData, Forguncy.RbacPermission.Core",
+      "permissionResource": {
+        "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionResource, Forguncy.RbacPermission.Core"
+      },
+      "permissionBindings": [
+        {
+          "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionBinding, Forguncy.RbacPermission.Core",
+          "roleNames": [
+            "Administrator",
+            "LM_RepairApplicant",
+            "LM_RepairDeptReviewer",
+            "LM_RepairMaintenance",
+            "LM_RepairPurchasing",
+            "LM_RepairFinance"
+          ]
+        }
+      ]
+    },
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": []
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  }
+}//kdc6crqIy3ob0JaD8jWRiDL7mwFPq5XJEh0/JLJzR5osPSam5kK/6ymq4djPgY5Gpp34FoRjniop3FVg8u6ThF0Z0PfqwkV00EP8XnV3CAqU/G3gTEQ80nlABirisf3NSqdfp3bwg50pzNA5U7UesqFXQojFK8PBbouNyfgjDEY5UozLseIlTYxXk6edOgMZSIELVv3wsMbkepCT3AkYiOmiQAvM3ewbftEkKO+L4ve1P1MppboX733bTNixb0kR1Qh/0vahhnxSfy4ywf4yrf25uxGZM9XTa6vIFJdhFcv6MOODQ8ZhJxXxPt2s5gOudngQTgaoh1O1LfYyXsm3PISrp7K8zeYHHxqpzPJhVKMigUxFqhLeVNLOOD78K2qXb8IUVFUEqNQoznzLnTUVEgquU2mHxttJOIR67+iKzF9ghpf//s5VNP4wKBjuLlzZ/oMQCfl/yMkM8Vt/lEBGaPcilk6m9KFI3ETY+dNACCm6E1cUGbtewqaYsDZ242gDDjuWxhQ5lXG41wL5tz3pgVPcpxO2XWqt9uXd1H91+RDMf+444tjWX3nKMgMaHS6IjuhtucU1X70F7umDGsrxT9Jc9yyOdeFgJ5m9Y3B2tA+Trq93sfbsfRyx92fcKVLDtiP0j3X+ZXZ7SnmkAY8um6WdFu1bheyldQcd2cZjV4CPNuYKDi1Rx7iVL30caD28CppXhygmriR3f5GYPjnCYIzJOhTXHo30+sLLIT81AfsS31dvy8+h5M4L+o2L3h1xE/1A4A0TJ4rX0tpPJgZ0O1mrbTHMKsysCYLPr+8mRCM+KOcf6m9qk8/hjTV/Z9scYKx6Uk6iAZ++2wXLWLlovAE141/KHTU8zBF/jjlqQ3Dey0aUISlHCQTmpOZe1DIpSkEYMAM1pnvpJzerXrohb+mFgmPOXsZP0gCWMygoYpl+rd1xxQjywsIAjAKsQ+PM8HSDkhvqiV1+OrzdbIAjzmYBSBr05txL9fuQscDIkOWphCkMEn8jPawG14QEh6oRzrZRiviHdkg3CbCrX6xcDEVbGktl9UAQOeLJdjdOB3yPGTRCbEn/Q+N/Rj3ZeJjXEefeUDIQoZtQ8Rn5nEGf+7ASYuJIh9RtDEQuRtDdum1ecE3LjnqPfSHMpsa/LUhLBEzyTvWWUFTYkdlYeOAjok//i2ukrSHtrNZhfL1X6FhEojvH7BrQo/Hn6iEVZwigrFEx3/wA9VwyFY0XY/2vyD+3TqvG2HSGtaJlg8sp0pFxxxEwYlTYRIMXQVMrH0oeajNX4qNPIEVAqSwSmjh7ikVGh+CnazaPJQXEil27ppyT1K77tinDPwMTodnFm/wYtHQFGL120WEdyGMq95MjRstH1YSmXwDAFDOwquk6q+RzofkvJwS6Zl8FyOhIDTATsmxL8lKXOrYsMC1EO/b3o16BnraVPnhCo+7vZaaq2+3FrnLwv1p90/I1iRgaAEcjCO8bS1SWguMwjgTf73rWXUlI7pW9xKyBMxj/PHj1sHdEkO4q5++lktlCj5Gqe3RbA8uKImx9AObM4ucB+fmT+SkGeBxgM3I7INTGLqoJUgVb1hg5/02yZ7pwoNz3+RzS4zwxSKmaLqehUAGix7uYP6zdrYNWGnzi+XoyMl+ds04v6DaVNXDoWscn+nTqt0081uLkicLbiLWgN0rYntlnxd5iJiqk1msXZcDans8WgaGogtvBZdrfqVm0k1eNC/iyTeBC/WdezyfrJXZ3gvQ0IOJOmsdL3EVsV1RPh3AFlX6IiD9njCqROjMp/+OLEgn64P0h+bHQ4w48o2SNzimviZ4BuPtS1ygpJAp6L3DU+Loj0iYZ1kNW9ZsO0DGhagwtKmTF8M4xTJLoOm+K8DyVqeM2/sGkJ+P6BX0lwzc4VbuTilKD3d1Ya5Dp68msHLsHhtBsfIrewWoiu1KbkGMpNg==|1944

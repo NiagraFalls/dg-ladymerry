@@ -1,0 +1,283 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "1": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "2": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "3": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 1
+        }
+      },
+      "4": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "5": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 30.0
+        }
+      },
+      "6": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "7": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      }
+    },
+    "InLogicalVisibleIndexes": [
+      7
+    ],
+    "Count": 8,
+    "DefaultSize": 10.0
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      },
+      "1": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "2": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "3": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "4": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "5": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "6": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "7": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "8": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "14": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 10.0
+        }
+      }
+    },
+    "Count": 15
+  },
+  "Values": {
+    "5,9": "发起"
+  },
+  "AttachInfos": {
+    "1,1": {
+      "TemplateCellSource": "标题"
+    },
+    "1,9": {
+      "TemplateCellSource": "版本号"
+    },
+    "3,1": {
+      "TemplateCellSource": "描述"
+    },
+    "5,9": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.ProcessStartCommand, ServerDesignerCommon",
+            "ProcessDefinitionId": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "='5b5ec9b3fb5d4fd095de4c07414ea5e'!B8"
+            },
+            "StartType": 1,
+            "ReturnResultName": "发起流程结果",
+            "BreakpointIdentity": "6ae94790-765c-45f2-91c3-f07dc91d1243"
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "='5b5ec9b3fb5d4fd095de4c07414ea5e'!发起流程结果.TaskExists"
+                      }
+                    ]
+                  },
+                  "value": "1"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+                    "PageName": "FGC_任务详情_手机版",
+                    "BreakpointIdentity": "4c8c53b6-cc8c-4b55-b018-4e304d795538"
+                  }
+                ],
+                "ID": "186ddcf0-c895-48ce-a33e-591e7914cd05"
+              }
+            ],
+            "BreakpointIdentity": "67143ac5-5e53-4c14-b5b1-2cd815b2ace8"
+          }
+        ],
+        "Text": "发起",
+        "TemplateKey": "流程样式"
+      }
+    },
+    "7,1": {
+      "TemplateCellSource": "ID"
+    }
+  },
+  "StyleDatas": {
+    "Styles": [
+      {
+        "FontSize": 13.333333333333332,
+        "FontWeight": 0,
+        "Foreground": 1,
+        "ShrinkToFit": true
+      },
+      {
+        "FontSize": 13.333333333333332,
+        "Foreground": 2,
+        "Formatter": 3,
+        "HorizontalAlignment": 4
+      },
+      {
+        "FontSize": 13.333333333333332,
+        "Foreground": 2,
+        "WordWrap": true
+      }
+    ],
+    "Types": {
+      "Strs": [
+        "Bold",
+        "Text 1 25",
+        "Background 1 -25",
+        "\"v\"@",
+        "Right",
+        "Body"
+      ]
+    },
+    "CellStyles": {
+      "1,1": 0,
+      "1,9": 1,
+      "3,1": 2
+    },
+    "SheetStyle": {
+      "FontFamily": 5,
+      "FontSize": -999.0
+    }
+  },
+  "Spans": [
+    "3,1,1,13",
+    "7,1,1,13",
+    "5,9,1,5",
+    "1,1,1,8",
+    "1,9,1,5"
+  ],
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.TemplatePage, ServerDesignerCommon",
+    "ParentPageName": "FGC_流程列表_手机版",
+    "IsMobilePage": true
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  }
+}//1qqPUKvfh3roV9cqnAhbDIVXg9VaxsO2iqMKpgdMOTUGXlfgPqhRykhCjb7+8ylAJJtNYFdHwiq7y6XT8+XsFwpihWqlwqgVgjZTaE3OCkcAD9LxraQYUGHSGPJE1tNgKIlO1nBxLkkuJ+qT2Tc8cuskvG/91Dqc2VKG93l8XbsfMtJKiZLGhEM/gk4m4Q9b6ZTI9agCPTPdpQfBvO9sdwHnuW7D7yPAEpsceG2SOaSjcyjPcMitVDELwBUrM6shZteHBswQBeuYbLruLqWj3gzXjXp6F2g3fQj6a2zLiSkh1chWFooOiXUINfWp1akcGpc4dFjQ9upz+eTLcEqFUtltlkEWInmyMtHjrl8VaS4FNEY1mPGlPfJ8SJeuXBzYrRx8MNguLJqW+DwvrE7qifX2toiBeEfBKcqKQ5hcymy4ElaHWbHaCF+vlu1P2v49HnpSkHf/eHxLgzP4PLegP382ThVr58evkYsn4mQEV2/4jC0evbNUui7xiX01oiHagzyIHcIu4crusw7XZKBokS4q4riXTwTbfb3nYugFLVM3Ac+2X1NhkljVsKHknjs5IvbgysFYAzC9eLwNaQorysXSiYHQwPs+4lYBgJ6002cXloIM5odUyjcwpkcGwEmFIkY2ZQSla6ojrvavK50ikg9DERmwvTbIinOvxKn4dnjwzs+ix9QokbxAJe8GM0Qui6sN1S3ALQjbIOV3i35vEDBgSoaTa4QieTzAPDL/SLQzxX05d8AXqSFKRyv/6+6gMNlOtaI23ewAPdOc6pGAHm4rDt2lxw1506Dm4wxQ4JaAPfz31pueHltFvW9+4+WWcVERpMp4calD4Wb4it6HpTxsCYuJsvTrzCUdEXeJXR11quPmHT/OHIlTpsHpuuz3weZ3+4H6z3so823TAAsQxUbFGQ90XVfFEGJKptDpKbVc50/ehciJ5f8pm0tGeQ7kaD10hKOeo5v1JbHdjt2NbXvw0+43sIviKlQiLaC7Gwvf+doqVfMbtWg4taoKQMqVgiXi/JdCONPT1VAAfSSMQz/EqpyyJeVU3H1xiX26/pQU9bjceCO/C8cmqho8n7dVxVh5bO5kAqAa2UOWBpOwnpeC02A3H4cnxxqZbnUH8tznl+kdC7TeHlWodlqn3uIEbBhIImFdCAZyaooSsUSCVzyGnEJmReGkST2QE3jkMEiT2/HOa/jWdHporjTNYAWh0c7bKb9tkUyuvk1Ziig8F1d3vF8lXnfLtxxxv8RlCqlEApQVSN3ollHL5GGJ43yKMpeagVdibLZgSmFNbYyaq6Nq8FQmnPlD8z11wEVtOhySGsduDIl0gnobLCfZ8RYs5oytfAPjeKF5Om1GRSK0i0xUMchpw8MJkGFeVnx4MfSbBWIBv+jN6w5j2lc5znJl3snqbPi4D3vhLy7/Z0pDXD2qJaTGSdSDHzjHw14+N1ZXsSTWAsXt/09V/g5zSZSzeYZnriv+39GHTjz/LP1WU6pbZ7BnokH36b6oX+pukImIdEcJ3HZDouaOkQivTb7x6UzQU06VnVrO4dzvW+ofhdOF8Vx75/EFeLuRtGCUugoD5mrKkLoIncEICMFuWBnA/e7IyGVfNmEemKpKfZaAwSZQP420k+bP0Drxy5j7wG+EHzyLfBVEgggI9xOZbAmsgepm/FsV8BYEtkpRX4LPL+he3pmdFA5h7nzJ7ypTsnbVBTp32jn9TE1jzBsnpxi8LUtSX+lsP7ztQVyUqwWUynZNhJCmxHm1wXsrYR2BGSNtFSvGfJsYXWyyXBIZ4QAhH53X3Iv3Q3GSqwVwHA4483flyAr/yGndC1q/t4NUsvasjqW0Z7+Rw8HPH8CH9XiJuzH1hTMDbNOBdUqIuswo59WMDzxb0Ukb+pwWaUr0DjNPDNKZYO3IKaF7sY11BnLK6ZGem3CyOT4yaLs/k8Hkkw==|1944

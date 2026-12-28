@@ -8,6 +8,11 @@
   "GlobalProperties": [],
   "WebSitePort": 41474,
   "UserServicePort": 54765,
+  "BpmServerSchemaId": "b3579db9-7689-448d-8cde-f201111a5802",
+  "ProcessDataConnectionSet": {
+    "ExternalDatabaseId": ""
+  },
+  "StartPage": "演示账号登录",
   "StartDateFiscalYear": 1,
   "BaseOnStartingMonth": true,
   "MultipleLanguageSettings": {
