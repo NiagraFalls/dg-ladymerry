@@ -1,0 +1,223 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "30": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 31
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "18": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 19
+  },
+  "Values": {
+    "5,3": "忘记密码",
+    "8,3": "请输入您的用户名或邮箱地址。点击发送按钮后，系统会发送一封电子邮件到您的电子邮箱中。电子邮件会包含一个重置密码网页的链接。您可以打开链接，在网页中指定新密码。",
+    "16,3": "用户名或邮箱地址",
+    "21,3": "发送",
+    "24,3": "取消发送"
+  },
+  "AttachInfos": {
+    "17,3": {
+      "CellType": {
+        "$type": "Forguncy.TextCellType, ServerDesignerCommon",
+        "SavedValidators": [
+          {
+            "$type": "Forguncy.CellTypes.Models.UniqueValidadator, ServerDesignerCommon"
+          }
+        ],
+        "TemplateKey": "_RS_NewUnderlineUpdate",
+        "ForguncyAttribute": "ForgotPassword_UserOrEmail"
+      },
+      "DataValidationInfo": {
+        "IgnoreBlank": false
+      }
+    },
+    "21,3": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "Text": "发送",
+        "AutoExecute": true,
+        "TemplateKey": "_RS_Main1",
+        "ForguncyAttribute": "ForgotPassword_Send"
+      }
+    },
+    "24,3": {
+      "CellType": {
+        "$type": "Forguncy.HyperlinkCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+            "NavigateType": "back",
+            "BreakpointIdentity": "42dda515-a757-4175-968c-2831252d5a71"
+          }
+        ],
+        "Text": "取消发送",
+        "ClickMode": 1,
+        "TemplateKey": "_RS_Main"
+      }
+    }
+  },
+  "StyleDatas": {
+    "Styles": [
+      {
+        "FontFamily": 0,
+        "FontSize": 24.0,
+        "FontWeight": 1,
+        "Foreground": 2,
+        "Formatter": 3,
+        "HorizontalAlignment": 4,
+        "VerticalAlignment": 5
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 13.333333015441895,
+        "Foreground": 6,
+        "Formatter": 3,
+        "VerticalAlignment": 7,
+        "WordWrap": true
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 14.666666984558105,
+        "Foreground": 8,
+        "Formatter": 3
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 14.666666666666666,
+        "Foreground": 9,
+        "Formatter": 10
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 16.0,
+        "Foreground": null,
+        "Formatter": 3
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 16.0,
+        "Foreground": null,
+        "Formatter": 3,
+        "HorizontalAlignment": 11,
+        "Underline": false
+      }
+    ],
+    "Types": {
+      "Strs": [
+        "Body",
+        "Bold",
+        "Text 1 25",
+        "[AUTO]General",
+        "Left",
+        "Bottom",
+        "Text 1 50",
+        "Top",
+        "#FF7F7F7F",
+        "Text 1 15",
+        "@",
+        "Center",
+        "#FF000000"
+      ]
+    },
+    "CellStyles": {
+      "5,3": 0,
+      "8,3": 1,
+      "16,3": 2,
+      "17,3": 3,
+      "21,3": 4,
+      "24,3": 5
+    },
+    "SheetStyle": {
+      "FontFamily": 0,
+      "FontSize": -999.0,
+      "Foreground": 12
+    }
+  },
+  "Spans": [
+    "5,3,2,15",
+    "8,3,7,13",
+    "17,3,2,13",
+    "21,3,2,13",
+    "24,3,1,13"
+  ],
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "Title": "忘记密码",
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": [],
+    "IsBuiltInPage": true,
+    "IsMobilePage": true
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  },
+  "BackgroundPictures": [
+    {
+      "Name": "eaa75bd0-4960-44e9-956a-15959d73017d.png",
+      "StyleInfo": {
+        "CornerRadius": 20.0,
+        "Fill": "#FFF6F6F8",
+        "Stroke": "black",
+        "StrokeThickness": 0.0
+      },
+      "IsAutomaticStroke": false,
+      "IsAutomaticFill": false,
+      "Location": "20,61",
+      "Size": "340,480"
+    }
+  ]
+}//vXM+vCiyUvDTFTZfISlmgUTjDWKGdT5qT8Z02lfrLh1X7+KTYy54xWoEImqeP4gw1ogCMP5rbSSpC/PhzOMIIGH3eKfDU7A4KEFy4rIPnJS+0FIkP0my8DmYgFPdJ7CU6W70uCg1D7ntYFHlvMUqTGlRlf+61SpC13L4FPkhPoRZ6k1UO6qquqLSDXEcFJla/xmT4HAUkhKlQnB5NAMjjrfdSvvVR5mg+i7erxTUP08f9Iu6PSCoMFeqIdhBVXVWf2Rg49u0fsyo7l0UTtlRng5fqSE0IJSrBcpok3dZDRPeTanJfvaNIjPqUUPBRPK5titolxr/Q24FnjjzFL/PEAQfbu+fzHWKFwnpMUYnqcRWVJFVtiyJtBj5sn7KiG39TVwPX1xkgKL5EDHBkAAuOPVPkx+ZIcxQyD1LCkXXf5j1JurHU+hE63UGw8JPUITnOHbill4DQfjH52leZUbUAyGZJNvoPQX5wBjzGicFDSKAQ6gmyYA/AlngBbuN4zA/QcEaztMBBafSp2yToQPwvDtj41J1UZkMJNOb04wnycLduoRgK09WDG7zggkLGnDaf+BMi6bTJRAd9w49gv+xgTtsV89iBBsEAYNIUPE9DOpeynG4z7TduVKWfAKCypCQFK7N1dZHFQf2g3aslHzkWzr9AOsBNbOtLi4xnrmUvxKEQjKkErnWr8G37tGGtGQYr1G7iNw66CckDWE2a3O7hfT6R3TF6pn9fK0pKLbxdPsEMg66ksF8ptIWn4O6I1iLtMz6fzVq4lmo1wgVwaSxtTqmgIwvQWw/YeEECgk/q2Hirp1/fNYEHj3SC47jxJQEfANhCecvuueZT0HvBrW7y+EdeT8F9FDGY/Ig966SbPAFq+z2YI/vF6NeQjsOFSHxAK+vDqAwxYEcS7S3UWmw+G4Pu3o6qntuUsQi0J/UoPyHUgpZKzIkX3/zFrs+3ZVF48/1zA5hZGqswrVqw0INj/7NZf680nOhnaFDJghZbQIr8WTo+L8OYs6w10V4PGDmZ4MoSgoR05cnxhLIGyP29RiC1fBXAmy++DSoVzLJdpWjvStdDYxBstugIdk9oNUes3oGpjc1Oq7kIoKQt4MPXVCcLxzQgpVZQgMDnHZo2yfKod0p5k+7RxqHuqD4LsRJkp2M+LQ/poIJFbkQqiAjrKTMBpDHd8fw6sR+wfPcyZ3Bo3kbC7/3MQX1ZGlUitH4elSj58veyMlATg1IWpd5rv4Qv2N2D3GnsTnHvL5nCyhIaxmdsiL/L5uRVM6y3C+x75LmipgOLinvdKkETcG6b5gOJUQzjO5PoEtjFIGqlpIeo1LLzqoyu1XpZLmosegi97lWGS5tLq9Y0V2sBTYNZTVqhJauZD41DEyA8cIYPx57M9EJddEoQJgOqOBxvsxU5QsH+VZmFO+MBVs+iZ02HpvaeM3J2YCca2sVQBIbYqCCb303s+eoibTsWjg9oKZEgDQ+xF6yON0ARFkKZi2beAZYaZgQsxJLLhFRIzHXuyLIF68Xq1KePY7TDDTKaRlVvHeZM2aaHgE2+PgOS9RzZwpcbI54Vg790VPO1qFn/1gVd+qh8K/6k/VR5rIpIfaafp6umUE4sdFdJvJB57eu2MNLQ3/XMNXumqnbOLqiiw89JWCi4M9jLqA4nV34Q/i6NPOPssJD4evjDSiB1GpA2a340wc8Qnr+1HbuqZpxAIIFWGdag2HvSS/wzI8q3sxRIZIa+5jaa3G1HEXoz3jvWT/LlFIFHKrBjbMp4wqTFKB9HIOMWiVAFBddcGmEe6fK9cZdbuppWkS8NCbmrgShhAHK7988mYGpGDXjdwDuMGBIq5NY1XbB3owxGco1dAZp73Z0JW90XJid8GXSEV+ScSJgLf1c9egxUzXxJ3xT/FohSC3DQY0xyVPRDpGIKy0aD+eGtnwoQY26R6uJCG2cjA==|1944

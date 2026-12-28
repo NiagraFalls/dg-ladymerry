@@ -1,0 +1,228 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "30": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 31
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "18": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 19
+  },
+  "Values": {
+    "5,3": "邮件订阅设置",
+    "8,3": "请选择邮件通知的种类",
+    "22,3": "保存",
+    "25,3": "取消"
+  },
+  "AttachInfos": {
+    "10,3": {
+      "CellType": {
+        "$type": "Forguncy.RadioGroupCellType, ServerDesignerCommon",
+        "Style": 1,
+        "LayoutMode": 1,
+        "ItemSpace": 14,
+        "Items": [
+          {
+            "Value": "0",
+            "DisplayValue": "不通知"
+          },
+          {
+            "Value": "1",
+            "DisplayValue": "所有变更都通知"
+          },
+          {
+            "Value": "2",
+            "DisplayValue": "其他用户创建或修改记录的时候发送通知"
+          },
+          {
+            "Value": "3",
+            "DisplayValue": "我创建的记录被修改的时候发送通知"
+          },
+          {
+            "Value": "4",
+            "DisplayValue": "指定给我的记录被修改的时候发送通知"
+          }
+        ],
+        "ForguncyAttribute": "MailSubscription_Choice"
+      }
+    },
+    "22,3": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "Text": "保存",
+        "AutoExecute": true,
+        "TemplateKey": "_RS_Main1",
+        "ForguncyAttribute": "MailSubscription_Button"
+      }
+    },
+    "25,3": {
+      "CellType": {
+        "$type": "Forguncy.HyperlinkCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+            "NavigateType": "back",
+            "BreakpointIdentity": "784a60ce-b30a-4c57-8f3b-cd44a757d80e"
+          }
+        ],
+        "Text": "取消",
+        "ClickMode": 1,
+        "TemplateKey": "_RS_Main"
+      }
+    }
+  },
+  "StyleDatas": {
+    "Styles": [
+      {
+        "FontFamily": 0,
+        "FontSize": 24.0,
+        "FontWeight": 1,
+        "Foreground": 2,
+        "Formatter": 3,
+        "HorizontalAlignment": 4,
+        "VerticalAlignment": 5
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 14.666666984558105,
+        "Foreground": 6,
+        "Formatter": 3
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 13.333333015441895,
+        "Foreground": 7,
+        "VerticalAlignment": 8,
+        "WordWrap": true
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 16.0,
+        "Foreground": null,
+        "Formatter": 3
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 16.0,
+        "Foreground": null,
+        "Formatter": 3,
+        "HorizontalAlignment": 9,
+        "Underline": false
+      }
+    ],
+    "Types": {
+      "Strs": [
+        "Body",
+        "Bold",
+        "Text 1 25",
+        "[AUTO]General",
+        "Left",
+        "Bottom",
+        "Text 1 50",
+        "Text 1 15",
+        "Top",
+        "Center",
+        "#FF000000"
+      ]
+    },
+    "CellStyles": {
+      "5,3": 0,
+      "8,3": 1,
+      "10,3": 2,
+      "22,3": 3,
+      "25,3": 4
+    },
+    "SheetStyle": {
+      "FontFamily": 0,
+      "FontSize": -999.0,
+      "Foreground": 10
+    }
+  },
+  "Spans": [
+    "5,3,2,13",
+    "22,3,2,13",
+    "25,3,1,13",
+    "10,3,10,13"
+  ],
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "Title": "邮件订阅",
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": [],
+    "IsBuiltInPage": true,
+    "IsMobilePage": true
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  },
+  "BackgroundPictures": [
+    {
+      "Name": "63ba2154-003b-4f81-8694-d97ea891135b.png",
+      "StyleInfo": {
+        "CornerRadius": 20.0,
+        "Fill": "#FFF6F6F8",
+        "StrokeDashType": 8,
+        "Stroke": "black",
+        "StrokeThickness": 0.0
+      },
+      "IsAutomaticStroke": false,
+      "IsAutomaticFill": false,
+      "Location": "20,60",
+      "Size": "340,500"
+    }
+  ]
+}//dTRLQUOoJvsMBsTd9CBxYQv8AIkp4f/S25lFjlngAoBW1liP2M4nVgAb4uut8ZwiqAlEn/iY2l89Cs/ECHRYA3Z3C2rwzbcrO+Zive4am52QKSsPhkPdnwlm3UFwoIVGfwaeVoJL4fQL309dVqDW1Jw25qoRj5fCCKQQGSYFbZWqNU2hw7j2gLBvLW6Zvi2PHZlgHjIJ4NSSMGdkFp1gsaEdUtZRG3gK2ofCuk9GNFBVSjPSZfNggQ9r0TIP3hxulKpI9eVTqmVxB5GIZjsO6zc66utzljhRaXZRf6n+OMPH2wzwHE5LNre0fvMIxMLiKWqt/InrD9TVLwWtOcuifEeKPzTrj5gj+7BVqg3a5TNRwrR/JMk19NUX2+zrazjr2CfmOQYdiJxRQANnNYWD9Bx2Wn3KjwBlxD/fpYj3e+Qs810sqAO90LZs4lh2P2k7wBwNA5pcDN/ZNXRgAMxnoNZW/17XL3bnIMHnCyuJkx9/w+q2N/JuktMJ1LVjB2rwXZg5LnF/KuAd8zja/InsD/3c4nVwlPQyCfEZErLaEv4iXSos12uU7PupoBhvposyCTa1UbWskK8ZMu7avEw/4KgfiehSxuyY+DzroaKrxB5NK5nMFGVDwEo98Kdo39ubVEjJOeKR/khNwlhcv4lBikoM0h3yEFZbRHhVWTrLpdTgRgl4zpOOJDAAk1+eqdzGBqLj85HrAb0Dvv9oFT6DJmf0UF2Pl6W/IKGIG2XuY3+RZOYW5dp+Tu265ODgJVFbYlmfhRnlMHSF1KKaY8NTh5khWf3ubsMzOjy77MOe+7ouRfMu7NzkP0i+ni0Y+A1gbXLxoL+dVnCrTXDnuSMxX5JPY8sI+NJmmlp/DcXK9Ph6IJ0tQGUKabDg1nLWuV3FAOccWvi58+Le1yjOQbfBzcK7r8TaWT0njotIxZQs1Pot9aq3p9iiaGDwmJzleeHbXPcHXAs5hBbFnPl0cXa2mgZD0Jt4Mfubs9TCL0zI1YJ+RZfvs3k9MQOPf6mj1YzAz+LhSze+FZ+4y3KQNif5ZAdAtITL18B0mJsKNpx9HYP1QuFRfOBKlRgKVvgWZ95h6xsFajJlHOo+PAJldZyTdWDAW2BasFN4xpBtlfnEuf3iemyuItovROs1SG964NZpHAArivwL/X4k8J5w5oc8FGSXK7u6U5ciHSPvU2HVnLys9HJ3xdf3hleGl07G6Vy5K9vQYSuJ/FHA5pVxxTAGg6UNHdmWtn9WArgq9oK+UwGjrKLWomtC03gwJK48k5gJh1Kk49aInsGTfFlwdc6TSz0koHgNuIbv4k8HcbjTZVW/NfXX1rD0JwB0YWrSwLs+BPiP+Oy1R9Z/iPuwciUDR3tYto0QX18VOc/GHNiFbz+VFpzWEgQ4KL2AwItIPSl4OHo30Hgrc7jYrNO39C9c5l/Hm7DPh2oUgN/ubzKcVDHXPSDdo7u65QLBQciXNNgkkpL++3Hye6mkZa2odHy+6AlT5xgxfeQ6TZn5T5ykJx/5Bc6BRMfAfmLuueYJ3QNONyGAjnhwlWuy8YQaqQSNvTH5vwf34/PQj2G3Pa44LF8/wSIecT+4AKMvpYJJhPIwz3lqNPoAiSqYJcGFTy8ythyeHqPc+podBQDRkPOWYOUqjfSTUvKSgbPtWE04ZW1jHnywT5LN1SuAox+H6CRYdS9HYSB7H922NUMLoHg9tz3tezciGqHPD1wGAg1Rso3qwdjuQWrud17x80eYzVBJVhgy/74wbtR3Mu2cqvO2eDQnQhJv0+ulMyUUPAOvqTa5QU9pvCAX7ABJ6vQ9z0V4dDKeMpaUzJIwjjK5tsKw7RgYV6gDQftdeGboJjIRAZpIqKjdwDFfWXrDZYw4/eHEt9I8l03SCJgThpQwPAyTvpyiq7zBygWlOkx5BkXVdK//68Gh9dTowsBHaz/Xg59mrQ==|1944

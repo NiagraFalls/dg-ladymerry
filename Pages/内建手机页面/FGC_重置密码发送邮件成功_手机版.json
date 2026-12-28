@@ -1,0 +1,169 @@
+{
+  "Rows": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "30": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 31
+  },
+  "Cols": {
+    "RowColumnAttachedInfos": {
+      "0": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      },
+      "18": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0,
+          "Mode": 2,
+          "MinLength": {
+            "Unit": 1
+          },
+          "MaxLength": {
+            "Value": 1.0
+          }
+        }
+      }
+    },
+    "Count": 19
+  },
+  "Values": {
+    "8,3": "重置密码邮件发送成功",
+    "11,3": "重置密码的邮件已经发送到你的电子邮箱中。收到邮件后，请点击邮件中的链接。之后在弹出的网页中输入新密码。如果邮件没有送达，请与管理员联系。",
+    "20,3": "登录"
+  },
+  "AttachInfos": {
+    "20,3": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+            "PageName": "FGC_登录_手机版",
+            "BreakpointIdentity": "d9af23c4-f2e0-471f-b451-79be75485d12"
+          }
+        ],
+        "Text": "登录",
+        "AutoExecute": true,
+        "TemplateKey": "_RS_Main1"
+      }
+    }
+  },
+  "StyleDatas": {
+    "Styles": [
+      {
+        "FontFamily": 0,
+        "FontSize": 24.0,
+        "FontWeight": 1,
+        "Foreground": 2,
+        "Formatter": 3,
+        "HorizontalAlignment": 4,
+        "VerticalAlignment": 5
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 13.333333333333332,
+        "Foreground": 6,
+        "Formatter": 3,
+        "VerticalAlignment": 7,
+        "WordWrap": true
+      },
+      {
+        "FontFamily": 0,
+        "FontSize": 16.0,
+        "Foreground": null,
+        "Formatter": 3
+      }
+    ],
+    "Types": {
+      "Strs": [
+        "Body",
+        "Bold",
+        "Text 1 25",
+        "[AUTO]General",
+        "Left",
+        "Bottom",
+        "Text 1 50",
+        "Top",
+        "#FF000000"
+      ]
+    },
+    "CellStyles": {
+      "8,3": 0,
+      "11,3": 1,
+      "20,3": 2
+    },
+    "SheetStyle": {
+      "FontFamily": 0,
+      "FontSize": -999.0,
+      "Foreground": 8
+    }
+  },
+  "Spans": [
+    "8,3,2,13",
+    "11,3,6,13",
+    "20,3,2,13"
+  ],
+  "PageInfo": {
+    "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
+    "Title": "重置密码邮件发送成功",
+    "RowBreakLines": [],
+    "RepeatRangeSettings": [],
+    "PropertyDefinitions": [],
+    "CommandDefinitions": [],
+    "MethodDefinitions": [],
+    "PageLoadedCommandList": [],
+    "IsBuiltInPage": true,
+    "IsMobilePage": true
+  },
+  "PrintInfo": {
+    "PaperSize": {},
+    "Margin": {}
+  },
+  "BackgroundPictures": [
+    {
+      "Name": "cd1e2a47-c776-4505-bf77-dea6447289f9.png",
+      "StyleInfo": {
+        "CornerRadius": 20.0,
+        "Fill": "#FFF6F6F8",
+        "StrokeDashType": 8,
+        "Stroke": "black",
+        "StrokeThickness": 0.0
+      },
+      "IsAutomaticStroke": false,
+      "IsAutomaticFill": false,
+      "Location": "20,120",
+      "Size": "340,360"
+    }
+  ]
+}//UaH9THpzKOScDr8NoLKkKYYOvRoVFERhPv91fsbcOCL8/VjNqi1LCeKfwkvaDW+euZwhl6ftIr67behvUXi19d2vtOX/E5vtZNu04QXEcwj0ZXeY25XO+ugswyxS6kEVj1x3cmSlspljTlEzy4PTfNXohGXd+0GivDMqvtr9nWophjYG3VwJ7sxiyJXrO2B6JIrPG7F+aePdY2fVAUDVeCeltbI1yaTLSq1RoDKWlruGwoDEE3BEEieDpMEc2TW3W2RTdNPNP65CoRt6HFiW5bVwyfIBveBtJDbE0igLeTM5JTtD7jn7v3takncbyeq4vU68AG/zHug4opKEZkZcn+bVUn+N5XRIpKE/NaZYM3xzNMYDwHDPNGO/D0e0FgEbOMIx5POfJ7b4Jqqaelp2nYvTh1Cy5tau76jsqqkUIvfZhGW2v2IlYu6cm+wFAwBodamV7jwR5TPc5p9F5Q5E4R5a4vtFfdsanR8tU6vvtNPpoE4dU0gmuycu7C8+t9BCjouX7MZMjkQo0O5UxjBi0lcS7GDbZDE+DjHYkTXw0+bqf2zbmRGVFfXqXbXuR3LntPddbhguDjgaAoWPVazhqXrVj5CZbmIy3gq63OZ9XW641vo0+lBIZNW5PctVkEPcUuQJOQC1NApa9P9A+o21R3tx/Rl1uI/0dW5oGXrTfxjmucZhTiRkYZ46EnHQJeXvK+89/j5DSCV4ah88CABJz4CwgG+BsPkP114hLe1E31bVuYvE96WmuZOji6E7GE5zRJHIEYeuWnS20a1JSudRgQGHEWx60V4F4X/7VyecT3jneZOwbw8bfSPC71gNR5NrUIf1+7pCMjtfKJHTBGMTpTQ46yNtpcQLk5Z3su+oZ+djBlOkNaiV6q+oEFDH9A8Hso7hVjxRTFo1ENKb0mpUj9WWZWF6RQiBz2NCUcRJj9L0Z0COkJ6GlYvbHsERXPisTjbwwRgnse/pGPL/F3K5BAaOutqVO9wtHOylReYZoH7mKoTCpYX+tLI3AF1JKsK2S+ZJPSexJmnUMkGDpaHsTCYfOPhHAiSpTPzK4WADKFJOw5urXX5wrMlkwLFibIkp0ENnWeyOrjQ8IhHruERVCVZniBymmhYa7Ie2E3KgJNLH/W/ewGXMIIwGBL9Z2IpST869hDwayDO/Ro5B7p62amJp20uq1vitVYhGWP701aQsotGX2hXPX9HEsR+j74NO39iffmc3JUo3U7zOqMaqp6xcP6mcVCsc37mClpSqkg7lZvDNxjK27vk0kzai3JqExUwGOe1nVo5ZTmN+/syzmWrBXSCIu2K20XTzK5b8qv+gCrhnIqZkK4kFRSYwMsSHdx72q3cFlu5nqlpndbVaqUX1LJFp6JdMAnIIXpMUFlgHJi4BqSP8slOnHzbYflzWtLe3gr5Z5cgHj5coVP5oQmB5P80sUup8YbW2wCICoB5BN1OKsMwAh2h1k+2gwXdoOns9okQ7hi5FA5sBRJzx2v16TBky0BqwfX8Nx0+SMscHt3ks4NC6rDzdmbCQnoRUCfuqrS/A4D4Fxzh6QtQQBWI74rmAbKwoXQG0HUMEoJiD4XWkTo6K/a2QUG8kznNTR0OJA6PhVYKfOwSC6UXWHcD9/3pogbTESxjCuWdnxQZ5kd5jTzFmqGE5JWeHFDMZ5MF2RoBjjiX4/m+qczM1b2dWBjN/IlsyBnups1l3T73mpp3h94dk3A5+wk+6wJ9hLyEIiWs5tGmwGPKovt7U7xAt8WWe9Agjiz3cQiA4hOho8Z9EBmMDOXUziybxdBNYleQkNMymRBBbtJiJMRXZhuEC8A9BFhB2eJrkuelidTxsp1bu66zrhqOpYt7aWnLl8P9MeUoL7mSMy+4hEWgdv5jqK2nCF5YyMiIGpeknEzD7/ULEG5cBDMyNEVz8yzfoltO1w+DepOx+Mou9CzVKoQ==|1944
