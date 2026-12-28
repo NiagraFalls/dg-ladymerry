@@ -286,5 +286,27 @@
     "ModuleType": 7,
     "IconType": 24,
     "ExclusiveType": 0
+  },
+  {
+    "ModuleName": "ServerCommands/维修管理",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:46:16.4260191+08:00",
+    "ModuleType": 20,
+    "IconType": 17
+  },
+  {
+    "ModuleName": "ServerCommand/SaveRepairApplication",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
+      "Email": "1156608667@qq.com"
+    },
+    "LockDateTime": "2026-12-28T15:46:16.4272802+08:00",
+    "ModuleType": 15,
+    "IconType": 15
   }
 ]
