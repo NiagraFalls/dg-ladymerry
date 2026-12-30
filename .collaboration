@@ -324,18 +324,8 @@
   },
   {
     "ModuleName": "PCPage/维修申请单_PC",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "XA-PBD-JACKCHEN\\jack.cheng",
-      "Email": "1156608667@qq.com"
-    },
-    "LockDateTime": "2026-12-30T09:17:23.8267862+08:00",
     "ModuleType": 1,
-    "IconType": 1,
-    "ToRemoveFiles": [
-      "Pages\\维修管理\\维修申请单_PC.json",
-      "Pages\\维修管理\\维修申请单_PC.rd"
-    ]
+    "IconType": 1
   },
   {
     "ModuleName": "MobilePage/维修申请单_移动端",
